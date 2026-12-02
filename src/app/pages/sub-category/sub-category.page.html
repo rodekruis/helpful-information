@@ -7,6 +7,7 @@
 @if (subCategory?.subCategoryDescription) {
   <div
     markdown
+    data-testid="sub-category-description"
     [data]="subCategory?.subCategoryDescription"
     [inline]="false"
     class="ion-margin-vertical ion-padding-bottom"
@@ -19,7 +20,10 @@
   qaSets?.length &&
   (qaSets | categoryFilter: category | subCategoryFilter: subCategory)?.length
 ) {
-  <ul class="list-flat ion-margin-vertical">
+  <ul
+    data-testid="qa-list"
+    class="list-flat ion-margin-vertical"
+  >
     @for (
       qaSetItem of qaSets
         | categoryFilter: category
@@ -41,21 +45,31 @@
   offerChapters?.length
 ) {
   @for (offerChapter of offerChapters; track offerChapter) {
-    @if (offerChapter[0]?.chapterName) {
-      <h3
-        [id]="offerChapter[0]?.chapterSlug"
-        class="ion-padding-top"
-      >
-        {{ offerChapter[0].chapterName }}
-      </h3>
-    }
-    <ul class="list-flat ion-margin-vertical">
-      @for (offerItem of offerChapter; track offerItem) {
-        <li class="ion-margin-bottom">
-          <app-offer-link [offer]="offerItem"></app-offer-link>
-        </li>
+    <section
+      data-testid="chapter"
+      [attr.aria-labelledby]="
+        offerChapter[0]?.chapterName ? offerChapter[0]?.chapterSlug : null
+      "
+    >
+      @if (offerChapter[0]?.chapterName) {
+        <h3
+          [id]="offerChapter[0]?.chapterSlug"
+          class="ion-padding-top"
+        >
+          {{ offerChapter[0].chapterName }}
+        </h3>
       }
-    </ul>
+      <ul class="list-flat ion-margin-vertical">
+        @for (offerItem of offerChapter; track offerItem) {
+          <li
+            data-testid="offer-card"
+            class="ion-margin-bottom"
+          >
+            <app-offer-link [offer]="offerItem"></app-offer-link>
+          </li>
+        }
+      </ul>
+    </section>
   }
 }
 

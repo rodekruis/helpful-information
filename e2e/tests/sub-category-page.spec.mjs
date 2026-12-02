@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import { SubCategoryPage } from '../pages/SubCategoryPage.mjs';
 
-test.describe('SubCategory page - generic behavior', () => {
+test.describe('Sub-Category page - generic behavior', () => {
   test('direct navigation shows the exact identity, title, and parent destination', async ({
     page,
   }) => {
@@ -26,7 +26,7 @@ test.describe('SubCategory page - generic behavior', () => {
     );
   });
 
-  test('the parent link returns to a Category with multiple SubCategories', async ({
+  test('the parent link returns to a Category with multiple Sub-Categories', async ({
     page,
   }) => {
     const subCategoryPage = new SubCategoryPage(page);
@@ -47,7 +47,7 @@ test.describe('SubCategory page - generic behavior', () => {
     ).toBeVisible();
   });
 
-  test('the ordinary introduction uses SubCategory text and headings', async ({
+  test('the ordinary introduction uses Sub-Category text and headings', async ({
     page,
   }) => {
     const subCategoryPage = new SubCategoryPage(page);
@@ -122,7 +122,7 @@ test.describe('SubCategory page - generic behavior', () => {
     await expect(introduction.getByRole('separator')).toHaveCount(1);
   });
 
-  test('an empty SubCategory keeps its identity and parent link only', async ({
+  test('an empty Sub-Category keeps its identity and parent link only', async ({
     page,
   }) => {
     const subCategoryPage = new SubCategoryPage(page);
@@ -146,7 +146,7 @@ test.describe('SubCategory page - generic behavior', () => {
     await expect(subCategoryPage.topLevelQAs).toHaveCount(0);
   });
 
-  test('the single-level SubCategory has its own introduction', async ({
+  test('the single-level Sub-Category has its own introduction', async ({
     page,
   }) => {
     const subCategoryPage = new SubCategoryPage(page);
@@ -168,7 +168,7 @@ test.describe('SubCategory page - generic behavior', () => {
     );
   });
 
-  test('the Q&As SubCategory has its own identity and parent navigation', async ({
+  test('the Q&As Sub-Category has its own identity and parent navigation', async ({
     page,
   }) => {
     const subCategoryPage = new SubCategoryPage(page);

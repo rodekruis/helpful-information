@@ -10,17 +10,17 @@ export class CategoryPage {
   constructor(page) {
     /** @type {Page} */
     this.page = page;
-    const categoryContainer = page.locator('app-category-page');
+    const categoryContainer = page.getByRole('main');
     /** @type {Locator} */
     this.categoryPageHeader = categoryContainer.getByRole('heading', {
       level: 2,
     });
     /** @type {Locator} */
-    this.categoryPageIntroduction = categoryContainer.locator('[markdown]');
+    this.categoryPageIntroduction = categoryContainer.getByTestId(
+      'category-description',
+    );
     /** @type {Locator} */
-    this.subCategoryList = categoryContainer
-      .getByRole('list')
-      .and(categoryContainer.locator(':scope > ul'));
+    this.subCategoryList = categoryContainer.getByTestId('sub-category-list');
     /** @type {Locator} */
     this.subCategoryLinks = this.subCategoryList
       .getByRole('listitem')

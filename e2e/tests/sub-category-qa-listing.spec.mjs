@@ -11,38 +11,38 @@ import { SubCategoryPage } from '../pages/SubCategoryPage.mjs';
  * @param {SubCategoryPageObject} subCategoryPage
  */
 const topLevelQuestionSummaries = (subCategoryPage) =>
-  subCategoryPage.topLevelQAs.locator(':scope > details > summary');
+  subCategoryPage.topLevelQAs.getByTestId('qa-parent-question');
 
 /** @param {Locator} qaSet */
-const questionDetails = (qaSet) => qaSet.locator(':scope > details');
+const questionDetails = (qaSet) => qaSet;
 
 /** @param {Locator} qaSet */
 const questionSummary = (qaSet) =>
-  questionDetails(qaSet).locator(':scope > summary');
+  questionDetails(qaSet).getByTestId('qa-parent-question');
 
 /** @param {Locator} qaSet */
 const questionAnswer = (qaSet) =>
-  questionDetails(qaSet).locator(':scope > .q-a-set--content');
+  questionDetails(qaSet).getByTestId('qa-parent-answer');
 
 /** @param {Locator} qaSet */
 const questionMarkdownAnswer = (qaSet) =>
-  questionAnswer(qaSet).locator(':scope > div[markdown]');
+  questionAnswer(qaSet).getByTestId('qa-answer-content').first();
 
 /** @param {Locator} qaSet */
-const childDetails = (qaSet) => qaSet.locator('details.is_child');
+const childDetails = (qaSet) => qaSet.getByTestId('qa-child');
 
 /** @param {Locator} qaSet */
 const childQuestionSummaries = (qaSet) =>
-  childDetails(qaSet).locator(':scope > summary');
+  qaSet.getByTestId('qa-child-question');
 
 /** @param {Locator} child */
-const childAnswer = (child) => child.locator(':scope > .q-a-set--content');
+const childAnswer = (child) => child.getByTestId('qa-child-answer');
 
 /** @param {Locator} child */
 const childMarkdownAnswer = (child) =>
-  childAnswer(child).locator(':scope > div[markdown]');
+  childAnswer(child).getByTestId('qa-answer-content');
 
-test.describe('SubCategory page - Q&A listings', () => {
+test.describe('Sub-Category page - Q&A listings', () => {
   test('lists the matching top-level Questions in order', async ({ page }) => {
     const subCategoryPage = new SubCategoryPage(page);
     await subCategoryPage.goto({
@@ -190,29 +190,29 @@ test.describe('SubCategory page - Q&A listings', () => {
 
     const firstChild = childDetails(parent).nth(0);
     const secondChild = childDetails(parent).nth(1);
-    await firstChild.locator(':scope > summary').click();
+    await childQuestionSummaries(firstChild).click();
     await expect(childMarkdownAnswer(firstChild)).toHaveText('Sub-Answer A');
-    await secondChild.locator(':scope > summary').click();
+    await childQuestionSummaries(secondChild).click();
     await expect(childMarkdownAnswer(secondChild)).toHaveText('Sûb-Answer B');
     const thirdChild = childDetails(parent).nth(2);
-    await thirdChild.locator(':scope > summary').click();
+    await childQuestionSummaries(thirdChild).click();
     await expect(childMarkdownAnswer(thirdChild)).toHaveText('Sub-Answer C');
 
-    await firstChild.locator(':scope > summary').click();
+    await childQuestionSummaries(firstChild).click();
     await expect(childAnswer(firstChild)).toBeHidden();
     await expect(childAnswer(secondChild)).toBeVisible();
-    await secondChild.locator(':scope > summary').click();
+    await childQuestionSummaries(secondChild).click();
     await expect(childAnswer(secondChild)).toBeHidden();
 
     const selfReferencingParent = subCategoryPage.topLevelQAs.nth(2);
     await questionSummary(selfReferencingParent).click();
     const selfChild = childDetails(selfReferencingParent).nth(0);
-    await selfChild.locator(':scope > summary').click();
+    await childQuestionSummaries(selfChild).click();
     await expect(childMarkdownAnswer(selfChild)).toContainText(
       '(Sub-)Answer T',
     );
     const otherSelfChild = childDetails(selfReferencingParent).nth(1);
-    await otherSelfChild.locator(':scope > summary').click();
+    await childQuestionSummaries(otherSelfChild).click();
     await expect(childMarkdownAnswer(otherSelfChild)).toContainText(
       '(Sub-)Answer U',
     );
@@ -220,7 +220,7 @@ test.describe('SubCategory page - Q&A listings', () => {
     const longParent = subCategoryPage.topLevelQAs.nth(3);
     await questionSummary(longParent).click();
     const longChild = childDetails(longParent);
-    await longChild.locator(':scope > summary').click();
+    await childQuestionSummaries(longChild).click();
     await expect(
       childMarkdownAnswer(longChild).locator('p').first(),
     ).toHaveText('Sub-Answer E');
@@ -308,11 +308,11 @@ test.describe('SubCategory page - Q&A listings', () => {
     );
 
     const firstChild = childDetails(parent).nth(0);
-    await firstChild.locator(':scope > summary').click();
+    await childQuestionSummaries(firstChild).click();
     await expect(childDetails(parent).nth(0).getByRole('time')).toHaveCount(0);
 
     const datedChild = childDetails(parent).nth(2);
-    await datedChild.locator(':scope > summary').click();
+    await childQuestionSummaries(datedChild).click();
     await expect(datedChild.getByRole('time')).toHaveAttribute(
       'datetime',
       '2022-05-31',
