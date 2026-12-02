@@ -34,9 +34,9 @@ export class SubCategoryPage {
       .getByTestId('qa-list')
       .getByTestId('qa-parent');
     /** @type {Locator} */
-    this.offerGroups = this.pageContent.getByTestId('offer-chapter');
+    this.chapters = this.pageContent.getByTestId('chapter');
     /** @type {Locator} */
-    this.offerLinks = offerLinksWithin(this.offerGroups);
+    this.offerLinks = offerLinksWithin(this.chapters);
     /** @type {Locator} */
     this.offerNames = this.offerLinks.getByTestId('offer-name');
     /** @type {Locator} */
@@ -46,7 +46,7 @@ export class SubCategoryPage {
       .getByTestId('offer-image')
       .locator('img');
     /** @type {Locator} */
-    this.chapterHeadings = this.offerGroups.getByRole('heading', {
+    this.chapterHeadings = this.chapters.getByRole('heading', {
       level: 3,
     });
   }

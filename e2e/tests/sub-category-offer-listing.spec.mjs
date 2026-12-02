@@ -13,8 +13,8 @@ const offerName = (offerLink) => offerLink.getByTestId('offer-name');
 /** @param {Locator} offerLink */
 const offerPreview = (offerLink) => offerLink.getByTestId('offer-preview');
 
-/** @param {Locator} group */
-const chapterOffers = (group) => offerLinksWithin(group);
+/** @param {Locator} chapter */
+const chapterOffers = (chapter) => offerLinksWithin(chapter);
 
 test.describe('SubCategory page - offer listings', () => {
   test('lists matching named and unnamed offers in chapter order', async ({
@@ -85,50 +85,46 @@ test.describe('SubCategory page - offer listings', () => {
       'id',
       'ch-chapter-c',
     );
-    await expect(chapterOffers(subCategoryPage.offerGroups.nth(1))).toHaveCount(
-      2,
-    );
+    await expect(chapterOffers(subCategoryPage.chapters.nth(1))).toHaveCount(2);
     await expect(
-      chapterOffers(subCategoryPage.offerGroups.nth(1)).nth(0),
+      chapterOffers(subCategoryPage.chapters.nth(1)).nth(0),
     ).toHaveAttribute(
       'href',
       '/test-local-1/category-alpha/sub-category/offer-7',
     );
     await expect(
-      chapterOffers(subCategoryPage.offerGroups.nth(1)).nth(1),
+      chapterOffers(subCategoryPage.chapters.nth(1)).nth(1),
     ).toHaveAttribute(
       'href',
       '/test-local-1/category-alpha/sub-category/offer-8',
     );
-    await expect(chapterOffers(subCategoryPage.offerGroups.nth(2))).toHaveCount(
-      2,
-    );
+    await expect(chapterOffers(subCategoryPage.chapters.nth(2))).toHaveCount(2);
     await expect(
-      chapterOffers(subCategoryPage.offerGroups.nth(2)).nth(0),
+      chapterOffers(subCategoryPage.chapters.nth(2)).nth(0),
     ).toHaveAttribute(
       'href',
       '/test-local-1/category-alpha/sub-category/offer-5',
     );
     await expect(
-      chapterOffers(subCategoryPage.offerGroups.nth(2)).nth(1),
+      chapterOffers(subCategoryPage.chapters.nth(2)).nth(1),
     ).toHaveAttribute(
       'href',
       '/test-local-1/category-alpha/sub-category/offer-6',
     );
 
-    await expect(subCategoryPage.offerGroups).toHaveCount(3);
-    const unnamedChapterGroup = subCategoryPage.offerGroups.first();
-    await expect(chapterOffers(unnamedChapterGroup)).toHaveCount(3);
-    await expect(unnamedChapterGroup.getByRole('heading')).toHaveCount(0);
-    await expect(chapterOffers(unnamedChapterGroup).nth(0)).toHaveAttribute(
+    await expect(subCategoryPage.chapters).toHaveCount(3);
+    const unnamedChapter = subCategoryPage.chapters.first();
+    await expect(chapterOffers(unnamedChapter)).toHaveCount(3);
+    await expect(unnamedChapter.getByRole('heading')).toHaveCount(0);
+    await expect(chapterOffers(unnamedChapter).nth(0)).toHaveAttribute(
       'href',
       '/test-local-1/category-alpha/sub-category/the-servicename',
     );
-    await expect(chapterOffers(unnamedChapterGroup).nth(1)).toHaveAttribute(
+    await expect(chapterOffers(unnamedChapter).nth(1)).toHaveAttribute(
       'href',
       '/test-local-1/category-alpha/sub-category/another-service',
     );
-    await expect(chapterOffers(unnamedChapterGroup).nth(2)).toHaveAttribute(
+    await expect(chapterOffers(unnamedChapter).nth(2)).toHaveAttribute(
       'href',
       '/test-local-1/category-alpha/sub-category/offer-3',
     );
@@ -167,10 +163,10 @@ test.describe('SubCategory page - offer listings', () => {
       /Sub-Category - Category Alpha - Test Local 1 - /,
     );
 
-    const chapterB = subCategoryPage.offerGroups.filter({
+    const chapterB = subCategoryPage.chapters.filter({
       hasText: 'Chapter B',
     });
-    const chapterC = subCategoryPage.offerGroups.filter({
+    const chapterC = subCategoryPage.chapters.filter({
       hasText: 'Chapter C',
     });
     await expect(chapterB).toHaveCount(1);

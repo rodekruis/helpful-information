@@ -46,7 +46,7 @@
 ) {
   @for (offerChapter of offerChapters; track offerChapter) {
     <section
-      data-testid="offer-chapter"
+      data-testid="chapter"
       [attr.aria-labelledby]="
         offerChapter[0]?.chapterName ? offerChapter[0]?.chapterSlug : null
       "
