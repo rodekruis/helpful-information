@@ -139,6 +139,8 @@ export default defineConfig([
         'error',
         { type: 'element', prefix: 'app', style: 'kebab-case' },
       ],
+      // The Angular v22 migration marks all existing components as `Eager`, to keep their pre-v22 behaviour.
+      '@angular-eslint/prefer-on-push-component-change-detection': 'off',
     },
   },
   {

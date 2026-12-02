@@ -5,5 +5,13 @@
     "outDir": "../out-tsc/spec",
     "types": []
   },
-  "include": ["**/*.spec.ts", "**/*.d.mts", "../scripts/**/*.d.mts"]
+  "include": ["**/*.spec.ts", "**/*.d.mts", "../scripts/**/*.d.mts"],
+  "angularCompilerOptions": {
+    "extendedDiagnostics": {
+      "checks": {
+        "nullishCoalescingNotNullable": "suppress",
+        "optionalChainNotNullable": "suppress"
+      }
+    }
+  }
 }
