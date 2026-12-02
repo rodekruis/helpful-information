@@ -42,7 +42,7 @@ const childAnswer = (child) => child.getByTestId('qa-child-answer');
 const childMarkdownAnswer = (child) =>
   childAnswer(child).getByTestId('qa-answer-content');
 
-test.describe('SubCategory page - Q&A listings', () => {
+test.describe('Sub-Category page - Q&A listings', () => {
   test('lists the matching top-level Questions in order', async ({ page }) => {
     const subCategoryPage = new SubCategoryPage(page);
     await subCategoryPage.goto({

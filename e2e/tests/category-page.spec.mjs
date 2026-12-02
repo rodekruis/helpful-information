@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { CategoryPage } from '../pages/CategoryPage.mjs';
 
 test.describe('Category-page', () => {
-  test('multiple subcategory links', async ({ page }) => {
+  test('multiple sub-category links', async ({ page }) => {
     const categoryPage = new CategoryPage(page);
     await categoryPage.goto({
       regionSlug: 'test-local-1',
@@ -30,7 +30,7 @@ test.describe('Category-page', () => {
     );
   });
 
-  test('category without subcategories has no subcategory list', async ({
+  test('category without sub-categories has no sub-category list', async ({
     page,
   }) => {
     const categoryPage = new CategoryPage(page);
@@ -39,7 +39,7 @@ test.describe('Category-page', () => {
       categorySlug: 'category-bravo',
     });
 
-    // The category title is set after the subcategories have loaded.
+    // The category title is set after the sub-categories have loaded.
     await expect(page).toHaveTitle(/^Category Bravo - /);
     await expect(categoryPage.categoryPageHeader).toHaveText('Category Bravo');
     await expect(categoryPage.subCategoryList).toHaveCount(0);
@@ -49,7 +49,7 @@ test.describe('Category-page', () => {
     ).toHaveCount(1);
   });
 
-  test('one subcategory link', async ({ page }) => {
+  test('one sub-category link', async ({ page }) => {
     const categoryPage = new CategoryPage(page);
     await categoryPage.goto({
       regionSlug: 'test-local-1',
@@ -69,7 +69,7 @@ test.describe('Category-page', () => {
     );
   });
 
-  test('subcategories with icons use the supplied image URLs', async ({
+  test('sub-categories with icons use the supplied image URLs', async ({
     page,
   }) => {
     const categoryPage = new CategoryPage(page);
@@ -79,7 +79,7 @@ test.describe('Category-page', () => {
     });
 
     const images =
-      categoryPage.subCategoryLinks.getByTestId('subcategory-icon');
+      categoryPage.subCategoryLinks.getByTestId('sub-category-icon');
     await expect(images).toHaveCount(2);
     await expect(images.nth(0)).toBeVisible();
     await expect(images.nth(0)).toHaveAttribute(
@@ -93,7 +93,7 @@ test.describe('Category-page', () => {
     );
   });
 
-  test('subcategory without an icon uses the full transparent-placeholder URL', async ({
+  test('sub-category without an icon uses the full transparent-placeholder URL', async ({
     page,
   }) => {
     const categoryPage = new CategoryPage(page);
@@ -102,7 +102,8 @@ test.describe('Category-page', () => {
       categorySlug: 'empty',
     });
 
-    const image = categoryPage.subCategoryLinks.getByTestId('subcategory-icon');
+    const image =
+      categoryPage.subCategoryLinks.getByTestId('sub-category-icon');
     await expect(image).toBeVisible();
     await expect(image).toHaveAttribute(
       'src',

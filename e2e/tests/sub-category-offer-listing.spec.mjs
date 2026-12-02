@@ -16,7 +16,7 @@ const offerPreview = (offerLink) => offerLink.getByTestId('offer-preview');
 /** @param {Locator} chapter */
 const chapterOffers = (chapter) => offerLinksWithin(chapter);
 
-test.describe('SubCategory page - offer listings', () => {
+test.describe('Sub-Category page - offer listings', () => {
   test('lists matching named and unnamed offers in chapter order', async ({
     page,
   }) => {

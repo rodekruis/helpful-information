@@ -20,7 +20,7 @@ export class CategoryPage {
       'category-description',
     );
     /** @type {Locator} */
-    this.subCategoryList = categoryContainer.getByTestId('subcategory-list');
+    this.subCategoryList = categoryContainer.getByTestId('sub-category-list');
     /** @type {Locator} */
     this.subCategoryLinks = this.subCategoryList
       .getByRole('listitem')
