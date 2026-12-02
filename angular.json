@@ -52,6 +52,7 @@
               }
             ],
             "scripts": [],
+            "externalDependencies": ["marked-katex-extension"],
             "extractLicenses": false,
             "sourceMap": true,
             "optimization": false,
