@@ -9,6 +9,7 @@
 @if (category?.categoryDescription) {
   <div
     markdown
+    data-testid="category-introduction"
     [data]="category?.categoryDescription"
     [inline]="false"
     class="ion-margin-vertical"
@@ -20,7 +21,10 @@
   subCategories?.length &&
   (subCategories | categoryFilter: category)?.length
 ) {
-  <ul class="list-flat ion-margin-vertical">
+  <ul
+    data-testid="subcategory-list"
+    class="list-flat ion-margin-vertical"
+  >
     @for (
       subCategoryItem of subCategories | categoryFilter: category;
       track subCategoryItem

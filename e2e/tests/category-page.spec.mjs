@@ -78,7 +78,8 @@ test.describe('Category-page', () => {
       categorySlug: 'category-alpha',
     });
 
-    const images = categoryPage.subCategoryLinks.locator('img');
+    const images =
+      categoryPage.subCategoryLinks.getByTestId('subcategory-icon');
     await expect(images).toHaveCount(2);
     await expect(images.nth(0)).toBeVisible();
     await expect(images.nth(0)).toHaveAttribute(
@@ -101,7 +102,7 @@ test.describe('Category-page', () => {
       categorySlug: 'empty',
     });
 
-    const image = categoryPage.subCategoryLinks.locator('img');
+    const image = categoryPage.subCategoryLinks.getByTestId('subcategory-icon');
     await expect(image).toBeVisible();
     await expect(image).toHaveAttribute(
       'src',

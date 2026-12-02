@@ -11,7 +11,7 @@ export class SubCategoryPage {
     /** @type {Page} */
     this.page = page;
     /** @type {Locator} */
-    this.pageContent = page.locator('app-sub-category-page');
+    this.pageContent = page.getByRole('main');
     /** @type {Locator} */
     this.pageHeading = this.pageContent.getByRole('heading', { level: 2 });
     /** @type {Locator} */
@@ -19,23 +19,27 @@ export class SubCategoryPage {
       .getByRole('navigation')
       .getByRole('link');
     /** @type {Locator} */
-    this.introduction = this.pageContent.locator(':scope > [markdown]');
-    /** @type {Locator} */
-    this.topLevelQAs = this.pageContent.locator(
-      ':scope > ul > li > app-q-a-set',
+    this.introduction = this.pageContent.getByTestId(
+      'subcategory-introduction',
     );
     /** @type {Locator} */
-    this.offerGroups = this.pageContent.locator('ul:has(app-offer-link)');
+    this.topLevelQAs = this.pageContent
+      .getByTestId('qa-list')
+      .getByTestId('qa-parent');
     /** @type {Locator} */
-    this.offerLinks = this.pageContent.locator('app-offer-link > a');
+    this.offerGroups = this.pageContent.getByTestId('offer-group');
     /** @type {Locator} */
-    this.offerNames = this.offerLinks.locator(':scope > span > strong');
+    this.offerLinks = this.offerGroups.getByTestId('offer-link');
     /** @type {Locator} */
-    this.offerPreviews = this.offerLinks.locator('[markdown]');
+    this.offerNames = this.offerLinks.getByTestId('offer-name');
     /** @type {Locator} */
-    this.offerImages = this.offerLinks.locator('img');
+    this.offerPreviews = this.offerLinks.getByTestId('offer-preview');
     /** @type {Locator} */
-    this.chapterHeadings = this.pageContent.locator('h3[id^="ch-"]');
+    this.offerImages = this.offerLinks.getByTestId('offer-image');
+    /** @type {Locator} */
+    this.chapterHeadings = this.offerGroups.getByRole('heading', {
+      level: 3,
+    });
   }
 
   /**
