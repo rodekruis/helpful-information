@@ -1,11 +1,10 @@
 <a
-  data-testid="offer-link"
   [routerLink]="['./', offer?.slug]"
   (click)="click(offer)"
   class="action list-item"
 >
   <span class="logo-badge list-item--icon">
-    <img
+    <ion-img
       data-testid="offer-image"
       [src]="
         offer?.offerIcon ||
@@ -13,10 +12,10 @@
       "
       alt=""
       [attr.aria-hidden]="true"
-      loading="lazy"
-      decoding="async"
+      [attr.loading]="'lazy'"
+      [attr.decoding]="'async'"
       class="logo-badge--image"
-    />
+    ></ion-img>
   </span>
   <span
     class="list-item--content text-style--hide-overflow_5 text-style--size-08"

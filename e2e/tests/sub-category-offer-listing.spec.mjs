@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test';
 
-import { SubCategoryPage } from '../pages/SubCategoryPage.mjs';
+import {
+  offerLinksWithin,
+  SubCategoryPage,
+} from '../pages/SubCategoryPage.mjs';
 
 /** @typedef {import('@playwright/test').Locator} Locator */
 
@@ -11,7 +14,7 @@ const offerName = (offerLink) => offerLink.getByTestId('offer-name');
 const offerPreview = (offerLink) => offerLink.getByTestId('offer-preview');
 
 /** @param {Locator} group */
-const chapterOffers = (group) => group.getByTestId('offer-link');
+const chapterOffers = (group) => offerLinksWithin(group);
 
 test.describe('SubCategory page - offer listings', () => {
   test('lists matching named and unnamed offers in chapter order', async ({
@@ -74,6 +77,14 @@ test.describe('SubCategory page - offer listings', () => {
       'Chapter C',
     ]);
     await expect(subCategoryPage.chapterHeadings).toHaveCount(2);
+    await expect(subCategoryPage.chapterHeadings.nth(0)).toHaveAttribute(
+      'id',
+      'ch-chapter-b',
+    );
+    await expect(subCategoryPage.chapterHeadings.nth(1)).toHaveAttribute(
+      'id',
+      'ch-chapter-c',
+    );
     await expect(chapterOffers(subCategoryPage.offerGroups.nth(1))).toHaveCount(
       2,
     );
@@ -164,6 +175,10 @@ test.describe('SubCategory page - offer listings', () => {
     });
     await expect(chapterB).toHaveCount(1);
     await expect(chapterC).toHaveCount(1);
+    await expect(chapterB).toHaveRole('region');
+    await expect(chapterB).toHaveAccessibleName('Chapter B');
+    await expect(chapterC).toHaveRole('region');
+    await expect(chapterC).toHaveAccessibleName('Chapter C');
     await expect(
       chapterOffers(chapterB).getByTestId('offer-preview'),
     ).toHaveText(['A service in Chapter B', 'Another service in Chapter B']);
@@ -290,9 +305,10 @@ test.describe('SubCategory page - offer listings', () => {
     );
 
     const lastOffer = subCategoryPage.offerLinks.nth(6);
-    const lazyImage = lastOffer.getByTestId('offer-image');
-    await expect(lazyImage).toHaveAttribute('loading', 'lazy');
+    const imageContainer = lastOffer.getByTestId('offer-image');
+    await expect(imageContainer).toHaveAttribute('loading', 'lazy');
     await lastOffer.scrollIntoViewIfNeeded();
+    const lazyImage = imageContainer.locator('img');
     await expect(lazyImage).toBeVisible();
     await expect(lazyImage).toHaveAttribute(
       'src',

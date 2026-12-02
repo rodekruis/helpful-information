@@ -7,7 +7,7 @@
 @if (subCategory?.subCategoryDescription) {
   <div
     markdown
-    data-testid="subcategory-introduction"
+    data-testid="sub-category-description"
     [data]="subCategory?.subCategoryDescription"
     [inline]="false"
     class="ion-margin-vertical ion-padding-bottom"
@@ -46,7 +46,7 @@
 ) {
   @for (offerChapter of offerChapters; track offerChapter) {
     <section
-      data-testid="offer-group"
+      data-testid="offer-chapter"
       [attr.aria-labelledby]="
         offerChapter[0]?.chapterName ? offerChapter[0]?.chapterSlug : null
       "
@@ -61,7 +61,10 @@
       }
       <ul class="list-flat ion-margin-vertical">
         @for (offerItem of offerChapter; track offerItem) {
-          <li class="ion-margin-bottom">
+          <li
+            data-testid="offer-card"
+            class="ion-margin-bottom"
+          >
             <app-offer-link [offer]="offerItem"></app-offer-link>
           </li>
         }

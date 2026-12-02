@@ -26,7 +26,7 @@ const questionAnswer = (qaSet) =>
 
 /** @param {Locator} qaSet */
 const questionMarkdownAnswer = (qaSet) =>
-  questionAnswer(qaSet).getByTestId('qa-markdown-answer').first();
+  questionAnswer(qaSet).getByTestId('qa-answer-content').first();
 
 /** @param {Locator} qaSet */
 const childDetails = (qaSet) => qaSet.getByTestId('qa-child');
@@ -40,7 +40,7 @@ const childAnswer = (child) => child.getByTestId('qa-child-answer');
 
 /** @param {Locator} child */
 const childMarkdownAnswer = (child) =>
-  childAnswer(child).getByTestId('qa-markdown-answer');
+  childAnswer(child).getByTestId('qa-answer-content');
 
 test.describe('SubCategory page - Q&A listings', () => {
   test('lists the matching top-level Questions in order', async ({ page }) => {

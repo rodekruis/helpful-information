@@ -17,7 +17,7 @@ export class CategoryPage {
     });
     /** @type {Locator} */
     this.categoryPageIntroduction = categoryContainer.getByTestId(
-      'category-introduction',
+      'category-description',
     );
     /** @type {Locator} */
     this.subCategoryList = categoryContainer.getByTestId('subcategory-list');

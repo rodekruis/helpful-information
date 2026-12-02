@@ -3,6 +3,13 @@
  * @typedef {import('@playwright/test').Locator} Locator
  */
 
+/** @param {Locator} container */
+export const offerLinksWithin = (container) =>
+  container
+    .getByTestId('offer-card')
+    .getByRole('link')
+    .filter({ has: container.page().getByTestId('offer-image') });
+
 export class SubCategoryPage {
   /**
    * @param {Page} page
@@ -20,22 +27,24 @@ export class SubCategoryPage {
       .getByRole('link');
     /** @type {Locator} */
     this.introduction = this.pageContent.getByTestId(
-      'subcategory-introduction',
+      'sub-category-description',
     );
     /** @type {Locator} */
     this.topLevelQAs = this.pageContent
       .getByTestId('qa-list')
       .getByTestId('qa-parent');
     /** @type {Locator} */
-    this.offerGroups = this.pageContent.getByTestId('offer-group');
+    this.offerGroups = this.pageContent.getByTestId('offer-chapter');
     /** @type {Locator} */
-    this.offerLinks = this.offerGroups.getByTestId('offer-link');
+    this.offerLinks = offerLinksWithin(this.offerGroups);
     /** @type {Locator} */
     this.offerNames = this.offerLinks.getByTestId('offer-name');
     /** @type {Locator} */
     this.offerPreviews = this.offerLinks.getByTestId('offer-preview');
     /** @type {Locator} */
-    this.offerImages = this.offerLinks.getByTestId('offer-image');
+    this.offerImages = this.offerLinks
+      .getByTestId('offer-image')
+      .locator('img');
     /** @type {Locator} */
     this.chapterHeadings = this.offerGroups.getByRole('heading', {
       level: 3,
