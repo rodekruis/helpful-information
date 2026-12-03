@@ -92,20 +92,13 @@ See the GitHub-repository website to find out how it works and how to use it.
   - [ ] After a successful run, the instance should be available on the chosen URL
 
 - (Optional) Configure a custom (sub-)domain-name to use as public URL. (Applicable for [Solution 3](#solution-3-custom-domain-name) and [Solution 4](#solution-4-custom-sub-domain-name)
-  - Edit the file: `.github/workflows/deploy-github-pages.yml`, below the line:
-
-    ```yml
-    # NOTE: When the instance will be run on a custom (sub-)domain, remove the `--base-href`-flag+value.
-    ```
-
-    So that it looks like:
-
-    ```yml
-    run: 'npm run build:production -- --output-path=../www'
-    ```
-
-  - On the GitHub repository-page, go to: "Settings" → "Pages" → "Custom domain" and fill in the applicable public URL
-  - GitHub will validate the DNS-records for the (sub-)domain
+  - [ ] On the GitHub repository-page, go to: "Settings" → "Pages" → "Custom domain" and fill in the applicable public URL
+  - [ ] GitHub will validate the DNS-records for the (sub-)domain
+  - [ ] Trigger a new build and deployment, by:
+    - go to the "**Actions**"-tab of your repository
+    - click on the "Deploy to GitHub Pages"-workflow in the list (on the left side)
+    - click on the "Run workflow"-button, keep the default branch selected, and confirm to trigger a new build and deployment
+    - After a successful run, the instance should be available on the chosen URL
 
 - (Optional) Add any files to the `public/files/`-folder in the repository.
   - These files will be available at: `https://<your-public-instance-URL>/files/<file-name>`
