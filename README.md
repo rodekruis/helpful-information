@@ -423,19 +423,23 @@ See the [`ENV`](.env.example) near `SEARCH_API_KEY` for more information.
 
 The web-app can be deployed as a static single-page-app or PWA.
 
+### Manually, locally, via the command-line
+
 - Make sure the `.env`-configuration is prepared. See: [`.env.example`](.env.example)
 - To generate a directory(`www`) with all HTML, JS, JSON and SVG assets, run:
 
       npm run build:production
 
-- This directory can be deployed to any hosting-solution (supporting HTTPS), using [the recommended server configuration](https://v13.angular.io/guide/deployment#server-configuration).
+- This directory can be deployed to any hosting-solution (supporting HTTPS), using [the recommended server configuration](https://angular.dev/tools/cli/deployment#server-configuration).
 
 ### Using GitHub Pages
 
-To deploy the web-app using [GitHub Pages](https://pages.github.com/), there is a template-repository at: <https://github.com/helpful-info/template> containing all necessary configuration/settings.
-
 > [!NOTE]
 > A detailed guide to set-up an instance using GitHub Pages can be found at: [Guide: How to set up an instance (quickly)](./docs/Guide-How_to_set_up_an_instance.md)
+
+This guide will explain how to set up an instance, using the template-repository at: <https://github.com/helpful-info/template> containing all necessary configuration/settings.
+
+This will also use the GitHub Action: [`helpful-info/build`](https://github.com/helpful-info/build) that takes care of several (optional) configuration steps for the deployment.
 
 ### Using Azure Static Web Apps
 
@@ -453,7 +457,7 @@ To deploy the web-app using or a static-files web-host, see options at: <https:/
 
 Configure and build a 'production'-build of the web-app following the steps [defined at "Deployment"](#deployment).
 
-Follow one of these ['guides' from Surge](https://surge.sh/help/#:~:text=Guides).
+Follow one of these ['Guides' from Surge](https://surge.sh/docs/guides/).
 
 ---
 

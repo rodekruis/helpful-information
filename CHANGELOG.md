@@ -11,6 +11,7 @@ This project uses the [`CalVer`](https://calver.org/#scheme)-format: `YY.0M.MICR
 
 ### Added
 
+- Automation to handle changes in deployment/setup when using GitHub Pages. See: [`README / Deployment`](./README.md#using-github-pages) for more information.
 - Support for GoatCounter third-party analytics-service. See: [`ENV`](.env.example) for `GOATCOUNTER_CONNECTION_STRING`.
 - (Basic) E2E-tests using Playwright. See: [`README / E2E-tests`](./README.md#e2e-tests) for more information.
 - [Command-line scripts](./scripts/) for:
