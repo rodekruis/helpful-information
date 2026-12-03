@@ -4,7 +4,6 @@
   "compilerOptions": {
     "allowUnreachableCode": false,
     "alwaysStrict": true,
-    "baseUrl": "./",
     "declaration": false,
     "esModuleInterop": true,
     "experimentalDecorators": true,
@@ -21,7 +20,12 @@
     "noImplicitThis": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
+    "paths": {
+      "scripts/*": ["./scripts/*"],
+      "src/*": ["./src/*"]
+    },
     "sourceMap": true,
+    "strict": false, // NOTE: TypeScript v6+ enables this by default; Only the individual flags listed here are used
     "strictBindCallApply": true,
     "strictFunctionTypes": true,
     "skipLibCheck": true, // NOTE: Required for Angular v21+ / Ionic v8.8+ issue
@@ -37,6 +41,12 @@
     "fullTemplateTypeCheck": true,
     "strictInjectionParameters": true,
     "strictInputAccessModifiers": true,
-    "strictTemplates": true
+    "strictTemplates": true,
+    "extendedDiagnostics": {
+      "checks": {
+        "nullishCoalescingNotNullable": "suppress",
+        "optionalChainNotNullable": "suppress"
+      }
+    }
   }
 }

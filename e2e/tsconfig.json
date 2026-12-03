@@ -13,7 +13,8 @@
     "skipLibCheck": true,
     "strict": true,
     "strictPropertyInitialization": true,
-    "target": "es2022"
+    "target": "es2022",
+    "types": ["node"]
   },
   "include": ["**/*.mjs"]
 }
