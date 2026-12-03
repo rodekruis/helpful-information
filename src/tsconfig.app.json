@@ -6,13 +6,5 @@
     "types": []
   },
   "files": ["main.ts", "polyfills.ts"],
-  "include": ["src/**/*.d.ts", "../scripts/**/*.d.mts"],
-  "angularCompilerOptions": {
-    "extendedDiagnostics": {
-      "checks": {
-        "nullishCoalescingNotNullable": "suppress",
-        "optionalChainNotNullable": "suppress"
-      }
-    }
-  }
+  "include": ["src/**/*.d.ts", "../scripts/**/*.d.mts"]
 }
