@@ -53,24 +53,25 @@
         offerChapter[0]?.chapterName ? offerChapter[0]?.chapterSlug : null
       "
     >
-    @if (offerChapter[0]?.chapterName) {
-      <h3
-        [id]="$safeNavigationMigration(offerChapter[0]?.chapterSlug)"
-        class="ion-padding-top"
-      >
-        {{ offerChapter[0].chapterName }}
-      </h3>
-    }
-    <ul class="list-flat ion-margin-vertical">
-      @for (offerItem of offerChapter; track offerItem) {
-        <li
-        data-testid="offer-card"
-        class="ion-margin-bottom">
-          <app-offer-link [offer]="offerItem"></app-offer-link>
-        </li>
+      @if (offerChapter[0]?.chapterName) {
+        <h3
+          [id]="$safeNavigationMigration(offerChapter[0]?.chapterSlug)"
+          class="ion-padding-top"
+        >
+          {{ offerChapter[0].chapterName }}
+        </h3>
       }
-    </ul>
-     </section>
+      <ul class="list-flat ion-margin-vertical">
+        @for (offerItem of offerChapter; track offerItem) {
+          <li
+            data-testid="offer-card"
+            class="ion-margin-bottom"
+          >
+            <app-offer-link [offer]="offerItem"></app-offer-link>
+          </li>
+        }
+      </ul>
+    </section>
   }
 }
 
