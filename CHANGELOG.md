@@ -9,6 +9,9 @@ This project uses the [`CalVer`](https://calver.org/#scheme)-format: `YY.0M.MICR
 
 ## [Unreleased](https://github.com/rodekruis/helpful-information/compare/v25.08.0...main)
 
+> [!TIP]
+> Follow the guide: "[How to upgrade to v26.12+](./docs/Guide-How_to_upgrade_to_v26.12.md)" for detailed instructions to move to the new version.
+
 ### Added
 
 - Automation to handle changes in deployment/setup when using GitHub Pages. See: [`README / Deployment`](./README.md#using-github-pages) for more information.
