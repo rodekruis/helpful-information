@@ -1,5 +1,5 @@
 import type { OnInit } from '@angular/core';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import type { Params } from '@angular/router';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MarkdownModule } from 'ngx-markdown';
@@ -18,6 +18,7 @@ import { AppPath } from 'src/routes';
   selector: 'app-region-page',
   templateUrl: './region.page.html',
   styleUrls: ['./region.page.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [RouterLink, CategoryLinkComponent, MarkdownModule],
 })
 export default class RegionPageComponent implements OnInit {
@@ -62,7 +63,7 @@ export default class RegionPageComponent implements OnInit {
       );
 
       if (this.useQandAs) {
-        this.qaSets = await this.offersService.getQAs(this.region);
+        this.qaSets = await this.offersService.getQAs({ region: this.region });
         this.qaHighlights = await this.offersService.getHighlights(this.region);
       }
     });

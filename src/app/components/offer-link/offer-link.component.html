@@ -1,10 +1,11 @@
 <a
-  [routerLink]="['./', offer?.slug]"
+  [routerLink]="['./', $safeNavigationMigration(offer?.slug)]"
   (click)="click(offer)"
   class="action list-item"
 >
   <span class="logo-badge list-item--icon">
     <ion-img
+      data-testid="offer-image"
       [src]="
         offer?.offerIcon ||
         'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
@@ -20,15 +21,19 @@
     class="list-item--content text-style--hide-overflow_5 text-style--size-08"
   >
     @if (offer?.offerName) {
-      <strong class="text-style--size-1">{{
-        offer?.offerName || '&nbsp;'
-      }}</strong
+      <strong
+        data-testid="offer-name"
+        class="text-style--size-1"
+        >{{ offer?.offerName || '&nbsp;' }}</strong
       ><br />
     }
     @if (offer?.offerDescription) {
       <span
         markdown
-        [data]="offer?.offerDescription | slice: 0 : 200"
+        data-testid="offer-preview"
+        [data]="
+          $safeNavigationMigration(offer?.offerDescription) | slice: 0 : 200
+        "
         [inline]="true"
       ></span>
     }

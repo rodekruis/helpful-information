@@ -1,4 +1,6 @@
-<app-parent-link [label]="subCategory?.categoryName"></app-parent-link>
+<app-parent-link
+  [label]="$safeNavigationMigration(subCategory?.categoryName)"
+></app-parent-link>
 
 <h2 class="text-style--alt text-style--size-2">
   {{ subCategory?.subCategoryName }}
@@ -7,7 +9,8 @@
 @if (subCategory?.subCategoryDescription) {
   <div
     markdown
-    [data]="subCategory?.subCategoryDescription"
+    data-testid="sub-category-description"
+    [data]="$safeNavigationMigration(subCategory?.subCategoryDescription)"
     [inline]="false"
     class="ion-margin-vertical ion-padding-bottom"
   ></div>
@@ -19,7 +22,10 @@
   qaSets?.length &&
   (qaSets | categoryFilter: category | subCategoryFilter: subCategory)?.length
 ) {
-  <ul class="list-flat ion-margin-vertical">
+  <ul
+    data-testid="qa-list"
+    class="list-flat ion-margin-vertical"
+  >
     @for (
       qaSetItem of qaSets
         | categoryFilter: category
@@ -41,21 +47,31 @@
   offerChapters?.length
 ) {
   @for (offerChapter of offerChapters; track offerChapter) {
-    @if (offerChapter[0]?.chapterName) {
-      <h3
-        [id]="offerChapter[0]?.chapterSlug"
-        class="ion-padding-top"
-      >
-        {{ offerChapter[0].chapterName }}
-      </h3>
-    }
-    <ul class="list-flat ion-margin-vertical">
-      @for (offerItem of offerChapter; track offerItem) {
-        <li class="ion-margin-bottom">
-          <app-offer-link [offer]="offerItem"></app-offer-link>
-        </li>
+    <section
+      data-testid="chapter"
+      [attr.aria-labelledby]="
+        offerChapter[0]?.chapterName ? offerChapter[0]?.chapterSlug : null
+      "
+    >
+      @if (offerChapter[0]?.chapterName) {
+        <h3
+          [id]="$safeNavigationMigration(offerChapter[0]?.chapterSlug)"
+          class="ion-padding-top"
+        >
+          {{ offerChapter[0].chapterName }}
+        </h3>
       }
-    </ul>
+      <ul class="list-flat ion-margin-vertical">
+        @for (offerItem of offerChapter; track offerItem) {
+          <li
+            data-testid="offer-card"
+            class="ion-margin-bottom"
+          >
+            <app-offer-link [offer]="offerItem"></app-offer-link>
+          </li>
+        }
+      </ul>
+    </section>
   }
 }
 
@@ -66,14 +82,20 @@
 <br />
 
 <app-feedback-link
-  [template]="regionData?.feedbackShareUrl"
+  [template]="$safeNavigationMigration(regionData?.feedbackShareUrl)"
   [labels]="{
-    answerNegative: regionData?.feedbackAnswerNegative,
-    answerPositive: regionData?.feedbackAnswerPositive,
-    question: regionData?.feedbackQuestion,
-    resultNegative: regionData?.feedbackResultNegative,
-    resultPostive: regionData?.feedbackResultPostive,
-    shareCta: regionData?.feedbackShareCta,
-    thanks: regionData?.feedbackThanks,
+    answerNegative: $safeNavigationMigration(
+      regionData?.feedbackAnswerNegative
+    ),
+    answerPositive: $safeNavigationMigration(
+      regionData?.feedbackAnswerPositive
+    ),
+    question: $safeNavigationMigration(regionData?.feedbackQuestion),
+    resultNegative: $safeNavigationMigration(
+      regionData?.feedbackResultNegative
+    ),
+    resultPostive: $safeNavigationMigration(regionData?.feedbackResultPostive),
+    shareCta: $safeNavigationMigration(regionData?.feedbackShareCta),
+    thanks: $safeNavigationMigration(regionData?.feedbackThanks),
   }"
 ></app-feedback-link>

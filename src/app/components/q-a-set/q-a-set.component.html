@@ -6,7 +6,7 @@
     <small>
       {{ labelLastUpdated }}
       <time [attr.datetime]="date | date: 'yyyy-MM-dd'">
-        {{ date | date: "d-MM-''YY" }}
+        {{ date | date: 'dd-MM-yyyy' }}
       </time>
     </small>
   }
@@ -18,21 +18,29 @@
 >
   <div
     markdown
+    data-testid="qa-answer-content"
     [data]="answer"
     [inline]="false"
   ></div>
 </ng-template>
 
 <details
+  data-testid="qa-parent"
   [id]="qaSet.slug"
   [open]="isActive(qaSet.slug)"
   (toggle)="logDetailsChange($event.target, qaSet.slug, qaSet.question)"
   class="q-a-set text-area--level floating-box"
 >
-  <summary class="q-a-set--toggle action">
+  <summary
+    data-testid="qa-parent-question"
+    class="q-a-set--toggle action"
+  >
     {{ qaSet.question }}
   </summary>
-  <div class="q-a-set--content ion-padding">
+  <div
+    data-testid="qa-parent-answer"
+    class="q-a-set--content ion-padding"
+  >
     @if (showParentDateUpdated && qaSet.dateUpdated) {
       <p>
         <ng-container
@@ -53,6 +61,7 @@
         @for (subQaSet of qaSet.children; track subQaSet) {
           <li class="ion-margin-bottom">
             <details
+              data-testid="qa-child"
               (toggle)="
                 logDetailsChange(
                   $event.target,
@@ -62,10 +71,16 @@
               "
               class="q-a-set is_child floating-box"
             >
-              <summary class="q-a-set--toggle action">
+              <summary
+                data-testid="qa-child-question"
+                class="q-a-set--toggle action"
+              >
                 {{ subQaSet.question }}
               </summary>
-              <div class="q-a-set--content ion-padding">
+              <div
+                data-testid="qa-child-answer"
+                class="q-a-set--content ion-padding"
+              >
                 @if (subQaSet.dateUpdated) {
                   <p>
                     <ng-container
