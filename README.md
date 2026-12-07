@@ -403,19 +403,17 @@ Using the search-input Q&A-sets can be filtered to match 1 or more keywords to t
 
 ##### Search via API
 
-The search-function can be configured to use an external API, instead of searching locally in the loaded data.
+The search-function can be configured to use an external API, instead of searching locally in the loaded data. This API is operated by The Netherlands Red Cross, the maintainers of _this_ project/repository.
 
-To use this, some configuration and set-up is required.
+To use this, some configuration is required.
 
-- Set the `NG_USE_SEARCH_VIA_API` and `SEARCH_API` ENV-variables in the build-environment (See: [Configuration](#configuration)).  
-  See the [`ENV`](.env.example) near `SEARCH_API` for more information.
+- Set the ENV-variable `NG_USE_SEARCH_VIA_API` to `true` in the build-environment (See: [Configuration](#configuration)).
+- (Optional) Set the ENV-variable `SEARCH_API` to the URL of the external search API.  
+  See in [`.env.example`](.env.example) near `SEARCH_API` for more information.
 
-##### Update of search-index
+###### Update(s) of search-index
 
-When using the Search-via-API feature, the search-index needs to be updated explicitly, to use the latest content of the Google Sheet(s).
-
-When using local sheet-data, instead of via the Google Sheets API, updating the search-index requires an API-key.
-See the [`ENV`](.env.example) near `SEARCH_API_KEY` for more information.
+When using the Search-via-API feature, the (external) search-index will be kept up-to-date automatically (So it will use the latest content from the Google Sheet(s)), ONLY AFTER an initial update/query is triggered. (This is done automatically after each build.)
 
 ---
 

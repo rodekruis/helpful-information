@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 
-import { readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { loadEnvFile } from 'node:process';
 import { parseArgs } from 'node:util';
 
@@ -10,15 +9,14 @@ import { getSheetIdsFromConfig } from './lib/getSheetIdsFromConfig.mjs';
 import { isEnabled } from './lib/isEnabled.mjs';
 import { loadConfig } from './lib/loadConfig.mjs';
 
-const UPDATE_SEARCH_INDEX_ENDPOINT = 'create-vector-store';
+const SEARCH_INDEX_ENDPOINT = 'search';
 
 function printHelp() {
   console.log(`
-The Helpful CLI: Update Search Index
+The Helpful CLI: Initialize Search Index
 
 Options:
   --help, -h                  Show this help message
-  --from <local|id-only>      Whether to read local data or send only the ID (default: id-only)
 `);
 }
 
@@ -32,7 +30,7 @@ Options:
 function createApiUrl(value) {
   try {
     const url = new URL(value);
-    url.pathname = UPDATE_SEARCH_INDEX_ENDPOINT;
+    url.pathname = SEARCH_INDEX_ENDPOINT;
     return url.toString();
   } catch (error) {
     throw new Error(`Invalid URL provided in SEARCH_API: "${value}".`, {
@@ -43,42 +41,22 @@ function createApiUrl(value) {
 
 /**
  * @param {string} apiUrl
- * @param {'local' | 'id-only'} from - Whether to read local data or send only the ID
  * @param {string} sheetId
  *
  * @returns {Promise<void>}
  */
-async function processSheet(apiUrl, from, sheetId) {
+async function processSheet(apiUrl, sheetId) {
   console.log(`Processing sheet ID: ${sheetId}...`);
 
   const headers = new Headers();
   headers.append('Content-Type', 'application/json');
 
   const requestBody = {
+    query: 'INITIALIZE_INDEX',
     googleSheetId: sheetId,
   };
 
   try {
-    if (from === 'local') {
-      console.log(`Reading local data...`);
-      try {
-        headers.append('Authorization', process.env.SEARCH_API_KEY?.trim());
-
-        const sheetFile = readFileSync(
-          resolve(
-            join(import.meta.dirname, `../www/data/${sheetId}/values/Q&As`),
-          ),
-          'utf-8',
-        );
-        requestBody.data = JSON.parse(sheetFile);
-        console.log(`Found: ${requestBody.data.values.length} rows.`);
-      } catch (err) {
-        throw new Error(`Failed to read or parse data from: ${err.path}`, {
-          cause: err,
-        });
-      }
-    }
-
     const response = await fetch(apiUrl, {
       method: 'POST',
       headers,
@@ -94,14 +72,13 @@ async function processSheet(apiUrl, from, sheetId) {
 
 /**
  * @param {string} apiUrl
- * @param {'local' | 'id-only'} from - Whether to read local data or send only the ID
  * @param {string[]} sheetIds
  *
  * @returns {Promise<void>}
  */
-async function processAllSheetIds(apiUrl, from, sheetIds) {
+async function processAllSheetIds(apiUrl, sheetIds) {
   for (const [index, sheetId] of sheetIds.entries()) {
-    await processSheet(apiUrl, from, sheetId);
+    await processSheet(apiUrl, sheetId);
     console.log(`Progress: ${index + 1} of ${sheetIds.length}`);
   }
 }
@@ -121,11 +98,6 @@ const cli = parseArgs({
       type: 'boolean',
       short: 'h',
     },
-    from: {
-      type: 'string',
-      short: 'f',
-      default: 'id-only',
-    },
   },
 });
 
@@ -135,8 +107,13 @@ if (cli.values.help) {
 }
 
 try {
-  if (!isEnabled(process.env.NG_USE_SEARCH_VIA_API)) {
-    console.log('Search-via-API not set-up, skipping update of search-index.');
+  if (
+    !isEnabled(process.env.NG_USE_SEARCH_VIA_API) ||
+    isEnabled(process.env.NG_SKIP_SEARCH_INITIALIZATION)
+  ) {
+    console.log(
+      'Search-via-API not set-up, skipping initialization of search-index.',
+    );
     console.info(
       'To enable, set all appropriate environment-variables. See: .env.example',
     );
@@ -146,16 +123,7 @@ try {
   const apiUrl = createApiUrl(process.env.SEARCH_API);
   if (!apiUrl) {
     throw new Error(
-      'Environment-variable `SEARCH_API` is required to update the search-index.',
-    );
-  }
-
-  if (
-    cli.values.from === 'local' &&
-    (!process.env.SEARCH_API_KEY || !process.env.SEARCH_API_KEY.trim())
-  ) {
-    throw new Error(
-      'Environment-variable `SEARCH_API_KEY` is required to update the search-index with local-data.',
+      'Environment-variable `SEARCH_API` is required to initialize the search-index.',
     );
   }
 
@@ -181,13 +149,13 @@ try {
   console.log(`Found: ${sheetIds.length} sheets.`);
 
   // Run the process
-  processAllSheetIds(apiUrl, cli.values.from, sheetIds)
+  processAllSheetIds(apiUrl, sheetIds)
     .then(() => {
       console.log('Finished.');
       process.exit(0);
     })
     .catch((error) => {
-      console.error('Failed to update search index:', error);
+      console.error('Failed to initialize search index:', error);
     });
 } catch (error) {
   console.error('Script error:', error.message);

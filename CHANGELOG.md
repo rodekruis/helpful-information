@@ -17,23 +17,21 @@ This project uses the [`CalVer`](https://calver.org/#scheme)-format: `YY.0M.MICR
 - Automation to handle changes in deployment/setup when using GitHub Pages. See: [`README / Deployment`](./README.md#using-github-pages) for more information.
 - Support for GoatCounter third-party analytics-service. See: [`ENV`](.env.example) for `GOATCOUNTER_CONNECTION_STRING`.
 - (Basic) E2E-tests using Playwright. See: [`README / E2E-tests`](./README.md#e2e-tests) for more information.
-- [Command-line scripts](./scripts/) for:
-  - Updating the index of the Search-API at build-time (or any other time).  
-    Needs to be enabled via the ENV-variables: `NG_USE_SEARCH_VIA_API`, `SEARCH_API` and optionally `SEARCH_API_KEY`.  
-    See: [`update-search-index.mjs`](./scripts/update-search-index.mjs)
+- Initialize the indexing of the Search-API at build-time.  
+  Needs to be enabled via the ENV-variables: `NG_USE_SEARCH_VIA_API`, `SEARCH_API`.  
+  See: [`initialize-search-index.mjs`](./scripts/initialize-search-index.mjs).
+
+  To skip the initialization, set the ENV-variable: `NG_SKIP_SEARCH_INITIALIZATION=true`.
 
 ### Changed
 
 - Minimal supported Node.js-version is now v22.
-- Using the "Search via API" needs to be explicitly enabled via the `NG_USE_SEARCH_VIA_API`-ENV-variable. See: [`ENV`](.env.example)
 - Updated visibility-logic for Offers/Q&As to handle draft questions explicitly. See: [README](./README.md#sheet-level-configuration)
 
 ### Removed
 
 - Support for Node.js-versions below v22. (These are "end-of-life". And no longer supported by GitHub Action-workflows soon.)
 - The `#search.items.0`-key from the `Referral Page`-sheet. It was never used/needed.
-- Use of an API-key for the Search-API is now ONLY required, when using local sheet-data.  
-  See: [`ENV`](.env.example) for `SEARCH_API_KEY`; And: [`update-search-index.mjs`](./scripts/update-search-index.mjs)
 
 ---
 
