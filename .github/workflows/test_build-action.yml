@@ -39,20 +39,22 @@ jobs:
           BRANCH: ${{ github.head_ref || github.ref_name }}
           NODE_ENV: test
         run: |
-          echo "Setting up Build-Test-Environment for: $BRANCH"
+          printf "Setting up Build-Test-Environment for: %s\n" "$BRANCH"
 
-          echo "Creating package.json..."
-          node -e '
+          printf "Creating package.json...\n"
+          node --input-type=module <<'EOF'
             import { writeFileSync } from "node:fs";
+
             const url = `https://github.com/rodekruis/helpful-information/tarball/${process.env.BRANCH}`;
             const packageJson = { dependencies: { "helpful-information": url } };
+
             writeFileSync("package.json", JSON.stringify(packageJson));
-          '
+          EOF
           cat package.json
-          echo "\n"
-          echo "Creating Test file..."
+
+          printf "Creating Test file..."
           mkdir -p public
-          echo "Test file" > public/test_file.txt
+          printf "Test file\n" > public/test_file.txt
 
       - name: 'Build action-version: main'
         if: ${{ matrix.actionVersion == 'main' }}
@@ -69,15 +71,15 @@ jobs:
       - name: Verify Build Output
         run: |
           if [ ! -f www/index.html ]; then
-            echo "Build output 'index.html' not found!"
+            printf "Build output 'index.html' not found!"
             exit 1
           fi
           if [ ! -f www/404.html ]; then
-            echo "Build output '404.html' not found!"
+            printf "Build output '404.html' not found!"
             exit 1
           fi
           if [ ! -f public/test_file.txt ]; then
-            echo "Test file not found!"
+            printf "Test file not found!"
             exit 1
           fi
-          echo "Build output verified successfully."
+          printf "Build output verified successfully."
