@@ -123,83 +123,6 @@ Some specific information needs to be configured before use:
   Make sure to include _only_ the domains/referrers that will be used.  
   Also include `http://localhost:4200/*` and `http://localhost:8080/*` to be able to load data during local development. (Or even better; create a separate API-key for that)
 
-## Local development
-
-As part of the installed dev-dependencies, we use [Prettier](https://prettier.io/) to format our code and [ESLint](https://eslint.org/) to check it (see: [`eslint.config.mjs`](eslint.config.mjs)). Run both with: `npm run lint`.  
-To use these settings without a local setup, use the [Prettier Playground](https://prettier.io/playground/#N4Igxg9gdgLgprEAuEAdK7UwAoEMDO8ABAJ4QCuATkWABa5QDmc+RAllETLXEQDZwAZjCIAHBnD5EGAExoRRJLjyIUYo8iMGUIAW2W9KbRrRHiokgHSYoIADQgFMNtHzJQuSjoDueSgjcUXD5vXBI3BwAjSlwwAGs4GABlXF04ABkOOGRBYPw4KJj4xKTxMA5GZBhKcgKQOF1IuBkZZvSGRnJcZgAxCEpdXBhnJmQQXE0IexBTXT4AdVo2eHwyuCSA5bYAN2WSMbB8CJAOfMocGMZBnLy6gCt8AA8kioEARXIIeBu+fIdxShnMaDShxGQQby2f5GWDzNgybjIAAcAAZoRB8vMYqIxqJ-GdttkHABHT7wbA6USBcb4AC0FmazWm-lJbH8FO61yQuV+dXyujYVRqfNecAAgsMjJFNHBsHBKJkLELag58KKPl9skhqiqQDBcJE4QjaMgAEwOaq4Nh8CoAYT0XPGfD403I+QAKgbAjy-iBtrUAJJQVqwJJgIyiGBi4NJGAkAQ-fIAXyTQA) in your browser.
-
-When installing locally, we use [husky](https://typicode.github.io/husky/#/?id=faq) to automate the formatting and testing (when not already handled by your editor).
-
-### Local API
-
-To use a local API, without the need for any Google account/credentials:
-
-1. Update the local [`environment.ts`](src/environments/environment.ts)-file with:
-
-   ```ts
-       regions: 'test-local-1',
-       regionsLabels: 'Test Local 1',
-       regionsSheetIds: 'test-sheet-id-1',
-
-       google_sheets_api_key: '<can be anything, will be ignored>';
-       google_sheets_api_url: 'http://localhost:3003',
-   ```
-
-2. Run (in a separate process/terminal):
-
-   npm run serve:local-data
-
-3. Adjust the JSON-files in the [`data`](data/)-directory to try out different content.
-
-### Testing
-
-Unit tests use [Vitest](https://vitest.dev/) with jsdom and can be run once with:
-
-    npm test
-
-During development, an automated watch-process can be run with:
-
-    npm run test:watch
-
-The test command generates HTML coverage under `coverage/app/` and a text summary. Angular's
-[Vitest migration guide](https://v21.angular.dev/guide/testing/migrating-to-vitest)
-describes the limitations of Zone.js-based test helpers.
-
-#### E2E-tests
-
-End-to-End (E2E) tests are included, using [Playwright](https://playwright.dev/).
-Make sure all dependencies are installed, with:
-
-    npm run setup:e2e
-
-Then, run the tests with:
-
-    npm run test:e2e
-
-### Recommended tools
-
-- [Workspace recommendations for VS Code](.vscode/extensions.json)
-  When you use [VS Code](https://code.visualstudio.com/) and go to: "_Extensions_" and use the filter: "_Recommended_";
-  A list should be shown and each extension can be installed individually.
-
-### Libraries/frameworks in use
-
-- [Ionic v8](https://ionicframework.com/docs/)
-  > ⚠️ The [`Ionicons`](https://ionic.io/ionicons) icon-set is NOT included in the final build, so cannot be used 'by default'. Icons can be added manually.
-- [Angular](https://angular.dev/docs/)
-- [`ngx-markdown`](https://www.npmjs.com/package/ngx-markdown) is used to process Markdown-content into HTML. _No_ optional dependencies are included/used.
-
-### Updating dependencies
-
-Most (development-)dependencies in this repository are monitored by the GitHub [Dependabot](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/about-dependabot-version-updates) service, to keep them up-to-date.  
-Unfortunately most individual dependencies are 'linked' to related dependencies that need to stay 'in sync'.
-
-To update all Angular and ESLint related dependencies, run:
-
-    npm run upgrade:angular
-
----
-
 ## Data Model
 
 Based on the data fetched from the Google Sheets, an internal data-structure is build. This is used to render the interface.
@@ -456,6 +379,83 @@ To deploy the web-app using or a static-files web-host, see options at: <https:/
 Configure and build a 'production'-build of the web-app following the steps [defined at "Deployment"](#deployment).
 
 Follow one of these ['Guides' from Surge](https://surge.sh/docs/guides/).
+
+---
+
+## Local development
+
+As part of the installed dev-dependencies, we use [Prettier](https://prettier.io/) to format our code and [ESLint](https://eslint.org/) to check it (see: [`eslint.config.mjs`](eslint.config.mjs)). Run both with: `npm run lint`.  
+To use these settings without a local setup, use the [Prettier Playground](https://prettier.io/playground/#N4Igxg9gdgLgprEAuEAdK7UwAoEMDO8ABAJ4QCuATkWABa5QDmc+RAllETLXEQDZwAZjCIAHBnD5EGAExoRRJLjyIUYo8iMGUIAW2W9KbRrRHiokgHSYoIADQgFMNtHzJQuSjoDueSgjcUXD5vXBI3BwAjSlwwAGs4GABlXF04ABkOOGRBYPw4KJj4xKTxMA5GZBhKcgKQOF1IuBkZZvSGRnJcZgAxCEpdXBhnJmQQXE0IexBTXT4AdVo2eHwyuCSA5bYAN2WSMbB8CJAOfMocGMZBnLy6gCt8AA8kioEARXIIeBu+fIdxShnMaDShxGQQby2f5GWDzNgybjIAAcAAZoRB8vMYqIxqJ-GdttkHABHT7wbA6USBcb4AC0FmazWm-lJbH8FO61yQuV+dXyujYVRqfNecAAgsMjJFNHBsHBKJkLELag58KKPl9skhqiqQDBcJE4QjaMgAEwOaq4Nh8CoAYT0XPGfD403I+QAKgbAjy-iBtrUAJJQVqwJJgIyiGBi4NJGAkAQ-fIAXyTQA) in your browser.
+
+When installing locally, we use [husky](https://typicode.github.io/husky/#/?id=faq) to automate the formatting and testing (when not already handled by your editor).
+
+### Local API
+
+To use a local API, without the need for any Google account/credentials:
+
+1. Update the local [`environment.ts`](src/environments/environment.ts)-file with:
+
+   ```ts
+       regions: 'test-local-1',
+       regionsLabels: 'Test Local 1',
+       regionsSheetIds: 'test-sheet-id-1',
+
+       google_sheets_api_key: '<can be anything, will be ignored>';
+       google_sheets_api_url: 'http://localhost:3003',
+   ```
+
+2. Run (in a separate process/terminal):
+
+   npm run serve:local-data
+
+3. Adjust the JSON-files in the [`data`](data/)-directory to try out different content.
+
+### Testing
+
+Unit tests use [Vitest](https://vitest.dev/) with jsdom and can be run once with:
+
+    npm test
+
+During development, an automated watch-process can be run with:
+
+    npm run test:watch
+
+The test command generates HTML coverage under `coverage/app/` and a text summary.
+
+Angular's [Vitest migration guide](https://v21.angular.dev/guide/testing/migrating-to-vitest) describes the limitations of Zone.js-based test helpers.
+
+#### E2E-tests
+
+End-to-End (E2E) tests are included, using [Playwright](https://playwright.dev/).
+Make sure all dependencies are installed, with:
+
+    npm run setup:e2e
+
+Then, run the tests with:
+
+    npm run test:e2e
+
+### Recommended tools
+
+- [Workspace recommendations for VS Code](.vscode/extensions.json)
+  When you use [VS Code](https://code.visualstudio.com/) and go to: "_Extensions_" and use the filter: "_Recommended_";
+  A list should be shown and each extension can be installed individually.
+
+### Libraries/frameworks in use
+
+- [Ionic v8](https://ionicframework.com/docs/)
+  > ⚠️ The [`Ionicons`](https://ionic.io/ionicons) icon-set is NOT included in the final build, so cannot be used 'by default'. Icons can be added manually.
+- [Angular](https://angular.dev/docs/)
+- [`ngx-markdown`](https://www.npmjs.com/package/ngx-markdown) is used to process Markdown-content into HTML. _No_ optional dependencies are included/used.
+
+### Updating dependencies
+
+Most (development-)dependencies in this repository are monitored by the GitHub [Dependabot](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/about-dependabot-version-updates) service, to keep them up-to-date.  
+Unfortunately most individual dependencies are 'linked' to related dependencies that need to stay 'in sync'.
+
+To update all Angular and ESLint related dependencies, run:
+
+    npm run upgrade:angular
 
 ---
 
