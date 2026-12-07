@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+Each section should have a heading indicating the type of change:
+
+```plain
+### Added
+### Changed
+### Fixed
+### Removed
+```
+
 This project uses the [`CalVer`](https://calver.org/#scheme)-format: `YY.0M.MICRO`.
 
 ---
