@@ -412,7 +412,7 @@ To use a local API, without the need for any Google account/credentials:
 
 ### Testing
 
-Unit tests use [Vitest](https://vitest.dev/) with jsdom and can be run once with:
+Unit tests use [Vitest](https://vitest.dev/) with `jsdom` and can be run once with:
 
     npm test
 
