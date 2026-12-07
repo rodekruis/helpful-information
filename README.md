@@ -457,6 +457,105 @@ To update all Angular and ESLint related dependencies, run:
 
     npm run upgrade:angular
 
+## Releases
+
+Releases are managed through [GitHub's release system](https://github.com/rodekruis/helpful-information/releases), with git tags corresponding to the released versions.
+
+### How to create a new version?
+
+A "new version" of HIA, consists of several parts, some of them need to be in-sync.
+
+- This [`helpful-information`](https://github.com/rodekruis/helpful-information)repository (needs to be the same version as `template`)
+- The [`helpful-info/template`](https://github.com/helpful-info/template)-repository (needs to be the same version as `helpful-information`)
+- The [`helpful-info/.github`](https://github.com/helpful-info/.github)-repository (this is not versioned itself)
+
+The [`helpful-info/build`](https://github.com/helpful-info/build)-repository is using a _separate_ versioning scheme. It does _not_ need to use the same version as above.
+Only depending on the contents/recent changes of its own code should a new version be created. Trying to have as few breaking changes as possible.  
+As upgrading a major version would require users/consumers of this GitHub-Action to make code-changes.
+
+For documentation/demo purposes, the following repositories need to show 'the latest' version, in a working state:
+
+- The [`helpful-info/example`](https://github.com/helpful-info/example)-repository
+- The [`helpful-info/example-multilingual`](https://github.com/helpful-info/example-multilingual)-repository
+
+#### _This_ repository: `helpful-information`
+
+1. Decide on the contents of the new version; Review the "Unreleased"-section in the [`CHANGELOG`](CHANGELOG.md#unreleased).
+2. Define the new `<version>` number; following the CalVer-format (mentioned in the `CHANGELOG`).
+3. Update the `CHANGELOG`:
+   - Add a heading for the new version. (Right _AFTER_ the "Unreleased"-heading), with the format:
+
+     ```md
+     ## YYYY-MM-DD: [vYY.MM.D](https://github.com/rodekruis/helpful-information/releases/tag/vYY.MM.D)
+     ```
+
+   - Update the URL used on the "Unreleased"-heading to point to the comparison between the latest released version and `main`.
+
+   ```md
+   ## [Unreleased](https://github.com/rodekruis/helpful-information/compare/vYY.MM.D...main)
+   ```
+
+4. Commit and merge these changes to `main`.
+5. "[Draft a release](https://github.com/rodekruis/helpful-information/releases/new)" on GitHub
+   - For "Choose a tag": Insert the `<version>` to create a new tag
+   - For "Target": Choose the commit which you would like to release (created in the previous step).
+   - Set the title of the release to the `<version>`.
+   - Include a link to the relevant changes in the `CHANGELOG`(on `main`), with: (Replace the date-placeholders!)
+
+     ```md
+     See [CHANGELOG](https://github.com/rodekruis/helpful-information/blob/main/CHANGELOG.md#YYYY-MM-DD-vYYMMD)
+     ```
+
+   - Publish the release on GitHub (as "latest", not "pre-release")
+
+6. Now create a new release for the `helpful-info/template` repository.
+
+#### The repository: `helpful-info/template`
+
+1. Prepare all changes in a `develop`-branch: (to create a PR for it)
+   - Make sure all (new) ENV-variables and other configuration settings are present and explained in the "[Deploy to GitHub Pages](https://github.com/helpful-info/template/blob/main/.github/workflows/deploy-github-pages.yml)"-workflow.
+   - Make sure the versions used in the `package.json`-file are consistent with the version of `helpful-information` being released.
+   - Make sure the version of `helpful-info/build` used is up-to-date
+   - Make sure the versions used for all other/_external_ GitHub Actions are up-to-date
+2. Merge the PR created in the previous step into the `main`-branch.
+3. "[Draft a release](https://github.com/helpful-info/template/releases/new)" on GitHub
+   - For "Choose a tag": Insert the `<version>` (the _same_ version used for `helpful-information`) to create a new tag
+   - For "Target": Choose the commit created in the previous step.
+   - Set the title of the release to the `<version>`.
+   - Include a link to the relevant release of the `helpful-information`-repository, with: (Replace the version-placeholders!)
+
+     ```md
+     See: https://github.com/rodekruis/helpful-information/releases/tag/vYY.MM.D
+     ```
+
+   - Publish the release on GitHub (as "latest", not "pre-release")
+
+#### The repository: `helpful-info/.github`
+
+1. Make sure any references, links or mentions in the `profile/README.md`-file are up-to-date to reflect the new release of the `helpful-info/template` repository.
+2. Any changes should be committed to the `main`-branch.
+
+#### The repository: `helpful-info/build`
+
+This repository follows the "[Semantic Versioning](https://semver.org/)" convention.
+
+Special attention should be taken to try to prevent breaking changes and/or major version-increments unless absolutely necessary.
+End-users of this GitHub-Action are probably using the 'auto-updating' `v1`-tag; So no code-changes are required for them, most of the times.
+
+- New features or _additional_ configuration-options should be added as `minor`-version updates.
+- Bug-fixes should be added as `patch`-version updates.
+
+1. Consider the following before drafting a release:
+   - Make sure all (new) configuration settings are present and explained in the `README.md`-file.
+   - Make sure the section on "Supported versions" is up-to-date.
+   - Make sure all code-examples use the correct _latest major_ version of `helpful-info/build`.
+
+2. Decide on the proper `<semantic-version>` for the release.
+3. "[Draft a release](https://github.com/helpful-info/build/releases/new)" on GitHub
+   - For "Choose a tag": Insert the `<semantic-version>` to create a new tag
+   - For "Target": Choose the commit created in the previous step.
+   - Set the title of the release to the `<semantic-version>`.
+
 ---
 
 ## License
