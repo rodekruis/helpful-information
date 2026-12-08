@@ -82,7 +82,7 @@
     "globals": "^17.15.0",
     "http-server": "^14.1.0",
     "husky": "^9.1.7",
-    "jsdom": "^27.4.0",
+    "jsdom": "^31.0.1",
     "lint-staged": "^17.7.0",
     "prettier": "3.6.2",
     "typescript": "~6.0.3",
