@@ -4,7 +4,6 @@ import {
   Input,
   ChangeDetectionStrategy,
 } from '@angular/core';
-import { IonImg } from '@ionic/angular/standalone';
 import { MarkdownModule } from 'ngx-markdown';
 import {
   LoggingEvent,
@@ -20,7 +19,7 @@ import { formatPhoneNumberAsUrl } from 'src/app/shared/utils';
   templateUrl: './offer.component.html',
   styleUrls: ['./offer.component.css'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [MarkdownModule, IonImg],
+  imports: [MarkdownModule],
 })
 export class OfferComponent {
   private loggingService = inject(LoggingService);

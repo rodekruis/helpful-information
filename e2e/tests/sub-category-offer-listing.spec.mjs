@@ -301,10 +301,9 @@ test.describe('Sub-Category page - offer listings', () => {
     );
 
     const lastOffer = subCategoryPage.offerLinks.nth(6);
-    const imageContainer = lastOffer.getByTestId('offer-image');
-    await expect(imageContainer).toHaveAttribute('loading', 'lazy');
+    const lazyImage = lastOffer.getByTestId('offer-image');
+    await expect(lazyImage).toHaveAttribute('loading', 'lazy');
     await lastOffer.scrollIntoViewIfNeeded();
-    const lazyImage = imageContainer.locator('img');
     await expect(lazyImage).toBeVisible();
     await expect(lazyImage).toHaveAttribute(
       'src',

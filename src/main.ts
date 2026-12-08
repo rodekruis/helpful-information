@@ -19,10 +19,7 @@ import {
   withRouterConfig,
 } from '@angular/router';
 import { ServiceWorkerModule } from '@angular/service-worker';
-import {
-  IonicRouteStrategy,
-  provideIonicAngular,
-} from '@ionic/angular/standalone';
+import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular';
 import { ErrorHandlerService } from 'src/app/services/error-handler.service';
 import { LoggingService } from 'src/app/services/logging.service';
 import { ngxMarkdownModuleFactory } from 'src/app/shared/ngx-markdown.factory';
