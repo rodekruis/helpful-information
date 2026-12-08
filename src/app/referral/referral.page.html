@@ -84,7 +84,10 @@
         <br /><br /><br />
         <a
           [href]="mainUrl"
-          onclick="location.reload(true);return false;"
+          onclick="
+            location.reload(true);
+            return false;
+          "
         >
           {{ errorRetry }}
         </a>
