@@ -574,6 +574,16 @@ End-users of this GitHub-Action are probably using the 'auto-updating' `v1`-tag;
      See [CHANGELOG](https://github.com/rodekruis/helpful-info/build/blob/main/CHANGELOG.md#vMAJORMINORPATCH)
      ```
 
+   - Publish the release on GitHub (as "latest", not "pre-release")
+
+5. Update the major-version tag (`vMAJOR`) to point to the new release, if applicable.  
+   Use, on the command-line:
+
+   ```sh
+   git tag -f v1
+   git push -f origin v1
+   ```
+
 ---
 
 ## License
