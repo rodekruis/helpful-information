@@ -483,17 +483,17 @@ For documentation/demo purposes, the following repositories need to show 'the la
 1. Decide on the contents of the new version; Review the "Unreleased"-section in the [`CHANGELOG`](CHANGELOG.md#unreleased).
 2. Define the new `<version>` number; following the CalVer-format (mentioned in the `CHANGELOG`).
 3. Update the `CHANGELOG`:
-   - Add a heading for the new version. (Right _AFTER_ the "Unreleased"-heading), with the format:
-
-     ```md
-     ## YYYY-MM-DD: [vYY.MM.D](https://github.com/rodekruis/helpful-information/releases/tag/vYY.MM.D)
-     ```
-
    - Update the URL used on the "Unreleased"-heading to point to the comparison between the latest released version and `main`.
 
    ```md
    ## [Unreleased](https://github.com/rodekruis/helpful-information/compare/vYY.MM.D...main)
    ```
+
+   - Add a heading for the new version. (Right _AFTER_ the "Unreleased"-heading), with the format:
+
+     ```md
+     ## YYYY-MM-DD: [vYY.MM.D](https://github.com/rodekruis/helpful-information/releases/tag/vYY.MM.D)
+     ```
 
 4. Commit and merge these changes to `main`.
 5. "[Draft a release](https://github.com/rodekruis/helpful-information/releases/new)" on GitHub
@@ -551,10 +551,28 @@ End-users of this GitHub-Action are probably using the 'auto-updating' `v1`-tag;
    - Make sure all code-examples use the correct _latest major_ version of `helpful-info/build`.
 
 2. Decide on the proper `<semantic-version>` for the release.
-3. "[Draft a release](https://github.com/helpful-info/build/releases/new)" on GitHub
+3. Update the `CHANGELOG`:
+   - Update the URL used on the "Unreleased"-heading to point to the comparison between the latest released version and `main`.
+
+   ```md
+   ## [Unreleased](https://github.com/rodekruis/helpful-info/build/compare/vMAJOR.MINOR.PATCH...main)
+   ```
+
+   - Add a heading for the new version. (Right _AFTER_ the "Unreleased"-heading), with the format:
+
+     ```md
+     ## [vMAJOR.MINOR.PATCH](https://github.com/rodekruis/helpful-info/build/releases/tag/vMAJOR.MINOR.PATCH)
+     ```
+
+4. "[Draft a release](https://github.com/helpful-info/build/releases/new)" on GitHub
    - For "Choose a tag": Insert the `<semantic-version>` to create a new tag
    - For "Target": Choose the commit created in the previous step.
    - Set the title of the release to the `<semantic-version>`.
+   - Include the relevant changes (and a link to the `CHANGELOG` on `main`), with: (Replace the date-placeholders!)
+
+     ```md
+     See [CHANGELOG](https://github.com/rodekruis/helpful-info/build/blob/main/CHANGELOG.md#vMAJOR.MINOR.PATCH)
+     ```
 
 ---
 
