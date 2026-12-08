@@ -2,16 +2,16 @@
   <div class="offer">
     <div>
       <span class="logo-badge offer--float-logo">
-        <ion-img
+        <img
           [src]="
             offer.offerIcon ||
             'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
           "
           alt=""
-          [attr.loading]="'lazy'"
-          [attr.decoding]="'async'"
+          loading="lazy"
+          decoding="async"
           class="logo-badge--image"
-        ></ion-img>
+        />
       </span>
       @if (offer.offerName) {
         <h2 class="text-style--alt text-style--size-2">
@@ -92,8 +92,7 @@
                 (click)="logDetailClick('website')"
                 target="_blank"
                 rel="noopener noreferrer"
-                >{{ offerLink }}</a
-              ><br />
+                >{{ offerLink }}</a><br />
             }
           </p>
         </div>
@@ -111,8 +110,7 @@
                   offerEmail
                 }}?subject=Sent via Helpful Information"
                 (click)="logDetailClick('email')"
-                >{{ offerEmail }}</a
-              ><br />
+                >{{ offerEmail }}</a><br />
             }
           </p>
         </div>
@@ -138,8 +136,7 @@
               <a
                 [href]="formatPhoneNumberAsUrl(offerNumber)"
                 (click)="logDetailClick('phone')"
-                >{{ offerNumber }}</a
-              ><br />
+                >{{ offerNumber }}</a><br />
             }
           </p>
         </div>

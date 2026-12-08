@@ -42,9 +42,7 @@ export class SubCategoryPage {
     /** @type {Locator} */
     this.offerPreviews = this.offerLinks.getByTestId('offer-preview');
     /** @type {Locator} */
-    this.offerImages = this.offerLinks
-      .getByTestId('offer-image')
-      .locator('img');
+    this.offerImages = this.offerLinks.getByTestId('offer-image');
     /** @type {Locator} */
     this.chapterHeadings = this.chapters.getByRole('heading', {
       level: 3,

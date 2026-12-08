@@ -42,7 +42,7 @@ See the GitHub-repository website to find out how it works and how to use it.
   - [ ] Click "**File**" > "**Make a copy**"; from now on, you will only work on this copy of the template-sheet. Give the sheet a descriptive title.
   - [ ] Share the file with "**Anyone with the link**" set to "**Viewer**".
   - [ ] Take note of the `Google Spreadsheet ID` of the created file:  
-         It is the special, 44-character string in the URL: `https://docs.google.com/spreadsheets/d/`**`___SPREADSHEET_ID___`**`/edit?usp=sharing`
+        It is the special, 44-character string in the URL: `https://docs.google.com/spreadsheets/d/`**`___SPREADSHEET_ID___`**`/edit?usp=sharing`
   - [ ] (optional) Share the file with other Google Accounts by giving them "**Edit**"-permissions.
   - [ ] (optional) These editors can already start adding/changing content in this sheet from this point forward.
 
@@ -61,12 +61,12 @@ See the GitHub-repository website to find out how it works and how to use it.
     - [ ] After closing the pop-up, click the "**Edit API key**"-link
     - [ ] Give it a recognizable name; make sure to include its _scope_, i.e. "production" or "local-dev", to know which key is responsible for what.
     - [ ] (_Optional, but highly recommended; Can be enabled/updated later._)  
-           Select "**HTTP referrers (websites)**" from the "**Application restrictions**"-list.  
-           Add (all) the public URL(s) under "**Website Restrictions**".  
-           For example `https://<organization-or-user-name>.github.io/*`
+          Select "**HTTP referrers (websites)**" from the "**Application restrictions**"-list.  
+          Add (all) the public URL(s) under "**Website Restrictions**".  
+          For example `https://<organization-or-user-name>.github.io/*`
 
     - [ ] (_Optional, but highly recommended; Can be enabled/updated later._)  
-           Set "**API restrictions**" to "**Restrict key**" and Select the "**Google Sheets API**" from the list
+          Set "**API restrictions**" to "**Restrict key**" and Select the "**Google Sheets API**" from the list
     - [ ] Save all changes/settings
 
 - By default, the URL of your HIA instance will be `https://<organization-or-user-name>.github.io/<repository-name>`,
