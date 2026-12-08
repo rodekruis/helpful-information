@@ -45,7 +45,7 @@
     "@angular/platform-browser": "^22.3.2",
     "@angular/router": "^22.3.2",
     "@angular/service-worker": "^22.3.2",
-    "@ionic/angular": "^8.8.19",
+    "@ionic/angular": "^8.8.21",
     "@microsoft/applicationinsights-web": "^3.4.3",
     "es-toolkit": "^1.49.0",
     "marked": "^18.0.5",
