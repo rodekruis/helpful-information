@@ -69,8 +69,8 @@
     "@microsoft/applicationinsights-debugplugin-js": "^3.4.6",
     "@playwright/test": "^1.65.2",
     "@types/node": "^22.20.7",
-    "@vitest/coverage-v8": "^4.1.12",
-    "@vitest/eslint-plugin": "1.6.27",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/eslint-plugin": "^1.6.28",
     "angular-eslint": "^22.8.0",
     "baseline-browser-mapping": "^2.11.43",
     "confusing-browser-globals": "^1.0.11",
@@ -87,7 +87,7 @@
     "prettier": "3.6.2",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.75.0",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   },
   "lint-staged": {
     "*.{md,yml,json,scss}": "prettier --write",

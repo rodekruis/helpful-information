@@ -20,6 +20,7 @@ coverage
 .nx/
 tsconfig.tsbuildinfo
 .eslintcache
+.vitest
 
 # Playwright test results
 test-results
