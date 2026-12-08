@@ -54,6 +54,7 @@ async function processSheet(apiUrl, sheetId) {
   const requestBody = {
     query: 'INITIALIZE_INDEX',
     googleSheetId: sheetId,
+    k: 1, // Limit the output as much as possible (as it is not used.)
   };
 
   try {
