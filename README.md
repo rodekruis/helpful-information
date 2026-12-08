@@ -571,7 +571,7 @@ End-users of this GitHub-Action are probably using the 'auto-updating' `v1`-tag;
    - Include the relevant changes (and a link to the `CHANGELOG` on `main`), with: (Replace the date-placeholders!)
 
      ```md
-     See [CHANGELOG](https://github.com/rodekruis/helpful-info/build/blob/main/CHANGELOG.md#vMAJOR.MINOR.PATCH)
+     See [CHANGELOG](https://github.com/rodekruis/helpful-info/build/blob/main/CHANGELOG.md#vMAJORMINORPATCH)
      ```
 
 ---
