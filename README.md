@@ -545,6 +545,8 @@ End-users of this GitHub-Action are probably using the 'auto-updating' `v1`-tag;
 - New features or _additional_ configuration-options should be added as `minor`-version updates.
 - Bug-fixes should be added as `patch`-version updates.
 
+See more in the [GitHub docs: "Using release management for actions"](https://docs.github.com/en/actions/how-tos/create-and-publish-actions/manage-custom-actions#using-release-management-for-actions)
+
 1. Consider the following before drafting a release:
    - Make sure all (new) configuration settings are present and explained in the `README.md`-file.
    - Make sure the section on "Supported versions" is up-to-date.
