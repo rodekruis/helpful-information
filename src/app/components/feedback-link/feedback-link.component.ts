@@ -10,6 +10,7 @@ import {
   Input,
   SecurityContext,
   ViewChild,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import {
@@ -29,6 +30,7 @@ enum AnswerValue {
   selector: 'app-feedback-link',
   templateUrl: './feedback-link.component.html',
   styleUrls: ['./feedback-link.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [],
 })
 export class FeedbackLinkComponent implements OnChanges, OnInit {
@@ -36,10 +38,10 @@ export class FeedbackLinkComponent implements OnChanges, OnInit {
   private loggingService = inject(LoggingService);
 
   @ViewChild('details')
-  private details: ElementRef<HTMLDetailsElement>;
+  private details?: ElementRef<HTMLDetailsElement>;
 
   @Input()
-  public template: string;
+  public template = '';
 
   @Input()
   public labels: {
@@ -50,10 +52,10 @@ export class FeedbackLinkComponent implements OnChanges, OnInit {
     resultPostive?: string;
     shareCta?: string;
     thanks?: string;
-  };
+  } = {};
 
   public AnswerValue = AnswerValue;
-  public safeUrl: string;
+  public safeUrl: string | null = null;
   public isEnabled = environment.useFeedbackPrompt;
 
   public answerValue: AnswerValue | null = null;

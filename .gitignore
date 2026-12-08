@@ -13,11 +13,19 @@ data/**/values/*.json
 !data/test-sheet-id-3-language-ar/values/*.json
 
 # Generated code
+dist
 www
 coverage
 .angular/cache/
 .nx/
 tsconfig.tsbuildinfo
+.eslintcache
+.vitest
+
+# Playwright test results
+test-results
+playwright-report
+playwright/.cache
 
 # Third party code
 node_modules

@@ -4,14 +4,13 @@
   "compilerOptions": {
     "allowUnreachableCode": false,
     "alwaysStrict": true,
-    "baseUrl": "./",
     "declaration": false,
     "esModuleInterop": true,
     "experimentalDecorators": true,
     "forceConsistentCasingInFileNames": true,
     "importHelpers": true,
     "incremental": true,
-    "lib": ["ES2022", "dom"],
+    "lib": ["es2023", "dom"],
     "module": "es2022",
     "moduleResolution": "bundler",
     "noFallthroughCasesInSwitch": true,
@@ -21,9 +20,15 @@
     "noImplicitThis": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
+    "paths": {
+      "scripts/*": ["./scripts/*"],
+      "src/*": ["./src/*"]
+    },
     "sourceMap": true,
+    "strict": false, // NOTE: TypeScript v6+ enables this by default; Only the individual flags listed here are used
     "strictBindCallApply": true,
     "strictFunctionTypes": true,
+    "skipLibCheck": true, // NOTE: Required for Angular v21+ / Ionic v8.8+ issue
     "target": "ES2022",
     "typeRoots": ["node_modules/@types"],
     "useDefineForClassFields": false,
@@ -36,6 +41,12 @@
     "fullTemplateTypeCheck": true,
     "strictInjectionParameters": true,
     "strictInputAccessModifiers": true,
-    "strictTemplates": true
+    "strictTemplates": true,
+    "extendedDiagnostics": {
+      "checks": {
+        "nullishCoalescingNotNullable": "suppress",
+        "optionalChainNotNullable": "suppress"
+      }
+    }
   }
 }

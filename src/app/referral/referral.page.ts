@@ -1,6 +1,11 @@
 import { Location } from '@angular/common';
 import type { OnInit } from '@angular/core';
-import { Component, inject, ViewChild } from '@angular/core';
+import {
+  Component,
+  inject,
+  ViewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import type { Params } from '@angular/router';
 import {
   ActivatedRoute,
@@ -9,7 +14,7 @@ import {
   RouterLink,
   RouterOutlet,
 } from '@angular/router';
-import { IonContent, IonHeader } from '@ionic/angular/standalone';
+import { IonContent, IonHeader } from '@ionic/angular';
 import { MarkdownComponent } from 'ngx-markdown';
 import { filter } from 'rxjs';
 import { AppHeaderComponent } from 'src/app/components/header/header.component';
@@ -36,6 +41,7 @@ import { AppPath } from 'src/routes';
   selector: 'app-referral',
   templateUrl: 'referral.page.html',
   styleUrls: ['referral.page.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AppHeaderComponent,
     MarkdownComponent,
@@ -241,7 +247,7 @@ export class ReferralPageComponent implements OnInit {
       await this.offersService.getOffers(this.region);
     }
     if (this.useQandAs) {
-      await this.offersService.getQAs(this.region);
+      await this.offersService.getQAs({ region: this.region });
     }
 
     this.dataAvailable = this.hasDataAvailable();

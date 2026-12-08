@@ -1,5 +1,9 @@
-import { Component, inject, Input } from '@angular/core';
-import { IonImg } from '@ionic/angular/standalone';
+import {
+  Component,
+  inject,
+  Input,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { MarkdownModule } from 'ngx-markdown';
 import {
   LoggingEvent,
@@ -14,7 +18,8 @@ import { formatPhoneNumberAsUrl } from 'src/app/shared/utils';
   selector: 'app-offer',
   templateUrl: './offer.component.html',
   styleUrls: ['./offer.component.css'],
-  imports: [MarkdownModule, IonImg],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [MarkdownModule],
 })
 export class OfferComponent {
   private loggingService = inject(LoggingService);

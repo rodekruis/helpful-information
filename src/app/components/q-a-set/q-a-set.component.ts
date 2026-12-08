@@ -1,5 +1,10 @@
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
-import { Component, inject, Input } from '@angular/core';
+import {
+  Component,
+  inject,
+  Input,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { MarkdownModule } from 'ngx-markdown';
 import {
   LoggingEvent,
@@ -13,6 +18,7 @@ import { RegionDataService } from 'src/app/services/region-data.service';
   selector: 'app-q-a-set',
   templateUrl: './q-a-set.component.html',
   styleUrls: ['./q-a-set.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [DatePipe, NgTemplateOutlet, MarkdownModule],
 })
 export class QASetComponent {
@@ -20,12 +26,23 @@ export class QASetComponent {
   private loggingService = inject(LoggingService);
 
   @Input()
-  qaSet: QASet;
+  qaSet: QASet = {
+    answer: '',
+    categoryID: 0,
+    children: [],
+    dateUpdated: null,
+    id: 0,
+    isHighlight: false,
+    isVisible: false,
+    question: '',
+    slug: '',
+    subCategoryID: 0,
+  };
 
   @Input()
   public showParentDateUpdated = true;
 
-  public labelLastUpdated: string;
+  public labelLastUpdated = '';
 
   constructor() {
     if (

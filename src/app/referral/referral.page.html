@@ -1,9 +1,9 @@
 <ion-header class="text-area--level">
   <div class="layout--container layout--container_wide">
     <app-header
-      [title]="regionData?.pageTitle"
+      [title]="$safeNavigationMigration(regionData?.pageTitle)"
       [mainUrl]="mainUrl"
-      [logoUrl]="regionData?.pageLogo"
+      [logoUrl]="$safeNavigationMigration(regionData?.pageLogo)"
       (logoAction)="showRootPage()"
       [localeAlternatives]="
         regionData?.localeAlternatives || localeAlternatives
@@ -84,7 +84,10 @@
         <br /><br /><br />
         <a
           [href]="mainUrl"
-          onclick="location.reload(true);return false;"
+          onclick="
+            location.reload(true);
+            return false;
+          "
         >
           {{ errorRetry }}
         </a>
@@ -113,6 +116,7 @@
           }
         </div>
         <ul
+          data-testid="region-list"
           class="list-flat tile-grid tile-grid_base-2 ion-margin-vertical text-style--use-newlines"
         >
           @for (region of regionSet.regions; track region; let index = $index) {

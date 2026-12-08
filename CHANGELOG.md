@@ -3,11 +3,44 @@
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+Each section should have a heading indicating the type of change:
+
+```plain
+### Added
+### Changed
+### Fixed
+### Removed
+```
+
 This project uses the [`CalVer`](https://calver.org/#scheme)-format: `YY.0M.MICRO`.
 
 ---
 
 ## [Unreleased](https://github.com/rodekruis/helpful-information/compare/v25.08.0...main)
+
+> [!TIP]
+> Follow the guide: "[How to upgrade to v26.12+](./docs/Guide-How_to_upgrade_to_v26.12.md)" for detailed instructions to move to the new version.
+
+### Added
+
+- Automation to handle changes in deployment/setup when using GitHub Pages. See: [`README / Deployment`](./README.md#using-github-pages) for more information.
+- Support for GoatCounter third-party analytics-service. See: [`ENV`](.env.example) for `GOATCOUNTER_CONNECTION_STRING`.
+- (Basic) E2E-tests using Playwright. See: [`README / E2E-tests`](./README.md#e2e-tests) for more information.
+- Initialize the indexing of the Search-API at build-time.  
+  Needs to be enabled via the ENV-variables: `NG_USE_SEARCH_VIA_API`, `SEARCH_API`.  
+  See: [`initialize-search-index.mjs`](./scripts/initialize-search-index.mjs).
+
+  To skip the initialization, set the ENV-variable: `NG_SKIP_SEARCH_INITIALIZATION=true`.
+
+### Changed
+
+- Minimal supported Node.js-version is now v22.
+- Updated visibility-logic for Offers/Q&As to handle draft questions explicitly. See: [README](./README.md#sheet-level-configuration)
+
+### Removed
+
+- Support for Node.js-versions below v22. (These are "end-of-life". And no longer supported by GitHub Action-workflows soon.)
+- The `#search.items.0`-key from the `Referral Page`-sheet. It was never used/needed.
 
 ---
 
@@ -39,7 +72,7 @@ This project uses the [`CalVer`](https://calver.org/#scheme)-format: `YY.0M.MICR
 
 ### Added
 
-- Search-page can now have an optional introduction-text. Using the `#search.into`-field in the `Referral Page`-sheet.
+- Search-page can now have an optional introduction-text. Using the `#search.intro`-field in the `Referral Page`-sheet.
 - Search can be configured to use an _external_ API. See [`ENV`](.env.example) for `SEARCH_API` and `SEARCH_API_KEY`.
 
 ### Changed
