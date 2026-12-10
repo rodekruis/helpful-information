@@ -26,11 +26,14 @@ updates:
     versioning-strategy: increase
     groups:
       angular:
-        patterns: ['@angular*']
+        patterns: ['*angular*']
       applicationinsights:
         patterns: ['@microsoft/applicationinsights*']
       development:
         dependency-type: development
+        exclude-patterns: ['*angular*']
+      production:
+        dependency-type: production
         exclude-patterns: ['*angular*']
     ignore:
       - dependency-name: '@angular/*'
