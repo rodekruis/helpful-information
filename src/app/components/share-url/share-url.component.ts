@@ -14,14 +14,13 @@ import { LoggingService } from 'src/app/services/logging.service';
 import { getShareUrl } from 'src/app/shared/utils';
 import { environment } from 'src/environments/environment';
 
-const COPIED_DURATION_MS = 3000;
+const COPIED_DURATION_MS = 3_000;
 
 @Component({
   selector: 'app-share-url',
   templateUrl: './share-url.component.html',
-  styleUrls: ['./share-url.component.css'],
+  styles: ':host { display: block; }',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [],
 })
 export class ShareUrlComponent {
   private loggingService = inject(LoggingService);
