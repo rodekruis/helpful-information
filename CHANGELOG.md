@@ -32,6 +32,8 @@ This project uses the [`CalVer`](https://calver.org/#scheme)-format: `YY.0M.MICR
 
   To skip the initialization, set the ENV-variable: `NG_SKIP_SEARCH_INITIALIZATION=true`.
 
+- (Optional) Redirect the root/main-page to a specific path using the ENV-variable: `NG_REDIRECT_ROOT_TO_PATH` (for example, `/en`). See [`.env.example`](./.env.example).
+
 ### Changed
 
 - Minimal supported Node.js-version is now v22.
