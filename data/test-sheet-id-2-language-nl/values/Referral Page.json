@@ -23,6 +23,7 @@
     ["#nav.main", "Start"],
     [],
     ["#label.last-updated", "Laatste wijziging:"],
+    ["#label.share-url", "Deel deze pagina"],
     ["#label.feedback.cta", "Mist er iets? Laat het ons weten!"],
     [],
     ["#contact.tel", ""],

@@ -8,6 +8,7 @@ export const environment = {
 
   // Configuration/Feature-switches:
   envName: '${process.env.ENV_NAME || ''}',
+  publicUrl: '${process.env.HIA_PUBLIC_URL || ''}',
   useServiceWorker: ${isEnabled(process.env.NG_USE_SERVICE_WORKER) || false},
   useOffers: ${isEnabled(process.env.NG_USE_OFFERS) || false},
   useQandAs: ${isEnabled(process.env.NG_USE_Q_AND_AS) || false},

@@ -5,6 +5,7 @@ import {
   formatPhoneNumberAsUrl,
   getDateFromString,
   getFullUrl,
+  getShareUrl,
   slugify,
 } from './utils';
 
@@ -283,5 +284,79 @@ describe('Utils - createKeyValueList', () => {
       // Assert
       expect(output).toEqual(testParams.output);
     });
+  });
+});
+
+describe('Utils - getShareUrl', () => {
+  it('should replace the base-URL with the public URL', () => {
+    // Arrange
+    const testCases = [
+      {
+        current: 'http://localhost:4200/region/category/sub-category/offer',
+        base: 'http://localhost:4200/',
+        public: 'https://example.org',
+        expected: 'https://example.org/region/category/sub-category/offer',
+      },
+      {
+        current: 'https://staging.example.org/hia/region/category?q=1#test',
+        base: 'https://staging.example.org/hia/',
+        public: 'https://example.org/public-path/',
+        expected: 'https://example.org/public-path/region/category?q=1#test',
+      },
+      {
+        current: 'https://staging.example.org/hia',
+        base: 'https://staging.example.org/hia/',
+        public: 'https://example.org/',
+        expected: 'https://example.org/',
+      },
+    ];
+
+    testCases.forEach((testCase) => {
+      // Act
+      const output = getShareUrl(
+        testCase.current,
+        testCase.base,
+        testCase.public,
+      );
+
+      // Assert
+      expect(output).toEqual(testCase.expected);
+    });
+  });
+
+  it('should fall back to the current URL when public URL is empty or invalid', () => {
+    // Arrange
+    const current = 'https://staging.example.org/region/category';
+    const base = 'https://staging.example.org/';
+    const testValues = [
+      '',
+      undefined,
+      'example.org',
+      'http://example.org',
+      'not a url',
+    ];
+
+    testValues.forEach((value) => {
+      // Act
+      const output = getShareUrl(current, base, value);
+
+      // Assert
+      expect(output).toEqual(current);
+    });
+  });
+
+  it('should fall back to the current URL when it is not within the base-URL', () => {
+    // Arrange
+    const current = 'https://other.example.org/region/category';
+
+    // Act
+    const output = getShareUrl(
+      current,
+      'https://staging.example.org/',
+      'https://example.org/',
+    );
+
+    // Assert
+    expect(output).toEqual(current);
   });
 });

@@ -55,6 +55,11 @@
       "\"Last updated:\" or \"Up to date since:\""
     ],
     [
+      "Label: \"Share link\"-button\n#label.share-url",
+      "Share this page",
+      "\"Share link\" or \"Copy link\""
+    ],
+    [
       "Notification text\n#main.notification",
       "<div class=\"d-center\">⚠️ **Scheduled maintenance**: `16:00`-`16:05` </div>",
       "\"**Warning** Please [contact us](/contact)\" or \"HSP **closed** from `8:00`-`11:00`\""

@@ -1,4 +1,5 @@
 import { SlugPrefix } from 'src/app/models/slug-prefix.enum';
+import { withTrailingSlash } from 'ufo';
 
 export const getFullUrl = (value: string): string => {
   if (
@@ -159,4 +160,35 @@ const arrayToString = (
     .map((v) => valueToString(v))
     .filter((v) => v.length > 0)
     .join(',');
+};
+
+/**
+ * Get the URL to share, with the base-URL of the app replaced by the public URL (when valid)
+ * @example getShareUrl('https://staging.example.org/a/b#c', 'https://staging.example.org/', 'https://example.org/') => "https://example.org/a/b#c"
+ */
+export const getShareUrl = (
+  currentUrl: string,
+  baseUrl: string,
+  publicUrl?: string,
+): string => {
+  if (!publicUrl || !baseUrl) {
+    return currentUrl;
+  }
+
+  try {
+    if (new URL(publicUrl).protocol !== 'https:') {
+      return currentUrl;
+    }
+  } catch {
+    return currentUrl;
+  }
+
+  const base = withTrailingSlash(baseUrl);
+  const current = withTrailingSlash(currentUrl) === base ? base : currentUrl;
+
+  if (!current.startsWith(base)) {
+    return currentUrl;
+  }
+
+  return withTrailingSlash(publicUrl) + current.substring(base.length);
 };

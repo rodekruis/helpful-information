@@ -7,6 +7,7 @@ export const environment = {
 
   // Configuration/Feature-switches:
   envName: 'development', // (Optional) Label to show which environment is used
+  publicUrl: '', // (Optional) Full public URL of the instance, used as prefix for the 'Share link'-button
   useServiceWorker: false, // Enable 'offline' support
   useOffers: true, // Enable 'Offers'-content type
   useQandAs: true, // Enable 'Q&A'-content type

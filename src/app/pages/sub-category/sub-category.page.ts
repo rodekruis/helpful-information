@@ -12,6 +12,7 @@ import { FeedbackLinkComponent } from 'src/app/components/feedback-link/feedback
 import { LastUpdatedTimeComponent } from 'src/app/components/last-updated-time/last-updated-time.component';
 import { OfferLinkComponent } from 'src/app/components/offer-link/offer-link.component';
 import { ParentLinkComponent } from 'src/app/components/parent-link/parent-link.component';
+import { ShareUrlComponent } from 'src/app/components/share-url/share-url.component';
 import { QASetComponent } from 'src/app/components/q-a-set/q-a-set.component';
 import type { Category } from 'src/app/models/category.model';
 import type { Offer } from 'src/app/models/offer.model';
@@ -41,6 +42,7 @@ import { environment } from 'src/environments/environment';
     SubCategoryFilterPipe,
     MarkdownModule,
     ParentLinkComponent,
+    ShareUrlComponent,
   ],
 })
 export default class SubCategoryPageComponent implements OnInit {

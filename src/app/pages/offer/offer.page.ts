@@ -11,6 +11,7 @@ import { FeedbackLinkComponent } from 'src/app/components/feedback-link/feedback
 import { LastUpdatedTimeComponent } from 'src/app/components/last-updated-time/last-updated-time.component';
 import { OfferComponent } from 'src/app/components/offer/offer.component';
 import { ParentLinkComponent } from 'src/app/components/parent-link/parent-link.component';
+import { ShareUrlComponent } from 'src/app/components/share-url/share-url.component';
 import type { Offer } from 'src/app/models/offer.model';
 import type { RegionData } from 'src/app/models/region-data';
 import { SlugPrefix } from 'src/app/models/slug-prefix.enum';
@@ -29,6 +30,7 @@ import { getLegacyID } from 'src/app/shared/utils';
     LastUpdatedTimeComponent,
     FeedbackLinkComponent,
     ParentLinkComponent,
+    ShareUrlComponent,
   ],
 })
 export default class OfferPageComponent implements OnInit {

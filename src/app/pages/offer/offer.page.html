@@ -13,6 +13,11 @@
 
 <app-last-updated-time class="ion-margin-vertical"></app-last-updated-time>
 
+<app-share-url
+  [label]="$safeNavigationMigration(regionData?.labelShareUrl)"
+  class="ion-margin-vertical"
+></app-share-url>
+
 <br />
 
 <app-feedback-link
