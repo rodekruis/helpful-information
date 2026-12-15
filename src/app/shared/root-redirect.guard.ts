@@ -29,7 +29,7 @@ export const getRootRedirectPath = (
 
   const firstSegment = path.split('/')[1];
   const isStaticPage =
-    firstSegment === AppPath.about || firstSegment === AppPath.privacy;
+    path === `/${AppPath.about}` || path === `/${AppPath.privacy}`;
 
   if (!isStaticPage && !isKnownRegion(firstSegment)) {
     console.warn(
@@ -50,7 +50,11 @@ export const rootRedirectGuard: CanActivateFn = (route) => {
     (slug) => !!configService.getRegionByRegionSlug(slug),
   );
 
-  if (!path) {
+  if (
+    !path ||
+    (path === `/${AppPath.about}` && !environment.pageAbout?.trim()) ||
+    (path === `/${AppPath.privacy}` && !environment.pagePrivacy?.trim())
+  ) {
     return true;
   }
 
