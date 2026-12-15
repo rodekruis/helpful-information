@@ -37,6 +37,7 @@ export enum LoggingEvent {
   Print = 'print',
   QuestionClose = 'question-close',
   QuestionOpen = 'question-open',
+  ShareUrlClick = 'share-url-click',
   SubCategoryClick = 'sub-category-click',
   SwUpdateActivated = 'sw-update-activated',
   SwUpdateAvailable = 'sw-update-available',

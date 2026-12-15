@@ -32,6 +32,8 @@ This project uses the [`CalVer`](https://calver.org/#scheme)-format: `YY.0M.MICR
 
   To skip the initialization, set the ENV-variable: `NG_SKIP_SEARCH_INITIALIZATION=true`.
 
+- A "Share link" button on Category, Sub-Category, and Offer pages shares or copies the current page URL. Set [`HIA_PUBLIC_URL`](.env.example) to share production links from a staging instance. The button label can be set per region with `#label.share-url`.
+
 ### Changed
 
 - Minimal supported Node.js-version is now v22.

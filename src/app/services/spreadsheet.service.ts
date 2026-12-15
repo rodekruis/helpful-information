@@ -514,6 +514,12 @@ export class SpreadsheetService {
         RegionDataKey.labelFeedbackCta,
         -1,
       ),
+      labelShareUrl: this.getConfigValueOrFallback(
+        sharedData,
+        RegionDataKey.labelShareUrl,
+        -1,
+        RegionDataFallback.labelShareUrl,
+      ),
       labelOfferAddress: this.getConfigValueOrFallback(
         sharedData,
         RegionDataKey.offerAddress,

@@ -20,6 +20,7 @@
     ["#nav.main", "يبدأ"],
     [],
     ["#label.last-updated", "اخر تعديل:"],
+    ["#label.share-url", "شارك هذه الصفحة"],
     ["#label.feedback.cta", "هل هناك شيء مفقود؟ أخبرنا!"],
     [],
     ["#contact.tel", ""],

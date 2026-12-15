@@ -29,6 +29,7 @@ export type RegionData = {
   labelSearchPageIntro?: string;
   labelSearchPageTitle?: string;
   labelSearchResultsCount?: string;
+  labelShareUrl?: string;
   lastUpdatedTime?: string;
   localeAlternatives?: {
     key: string;
@@ -75,6 +76,7 @@ export enum RegionDataKey {
   highlightsTitle = 'highlights.title',
   labelFeedbackCta = 'label.feedback.cta',
   labelLastUpdated = 'label.last-updated',
+  labelShareUrl = 'label.share-url',
   localeAlternatives = 'locale.alternatives',
   localeAlternativesExplanation = 'locale.alternatives.explanation',
   localeDirection = 'locale.dir',
@@ -125,4 +127,5 @@ export enum RegionDataFallback {
   labelSearchAction = 'Search',
   labelSearchPageTitle = "Search Q&A's",
   labelSearchResultsCount = 'Found results:',
+  labelShareUrl = 'Share link',
 }

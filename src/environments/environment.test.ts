@@ -5,6 +5,7 @@ export const environment = {
 
   // Configuration/Feature-switches:
   envName: 'test',
+  publicUrl: '',
   useServiceWorker: false,
   useOffers: true,
   useQandAs: true,
