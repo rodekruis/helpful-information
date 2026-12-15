@@ -1,4 +1,5 @@
 import { SlugPrefix } from 'src/app/models/slug-prefix.enum';
+import { withTrailingSlash } from 'ufo';
 
 export const getFullUrl = (value: string): string => {
   if (
@@ -159,10 +160,6 @@ const arrayToString = (
     .map((v) => valueToString(v))
     .filter((v) => v.length > 0)
     .join(',');
-};
-
-const withTrailingSlash = (url: string): string => {
-  return url.endsWith('/') ? url : url + '/';
 };
 
 /**
