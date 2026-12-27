@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+import { DATE_PIPE_DEFAULT_OPTIONS } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import {
@@ -12,7 +13,8 @@ import { ngxMarkdownModuleFactory } from 'src/app/shared/ngx-markdown.factory';
 
 import { QASetListComponent } from './q-a-set-list.component';
 
-const testDate = new Date('2022-02-22');
+const testDateISO = '2022-02-22';
+const testDate = new Date(testDateISO);
 const testDateFormatted = '22-02-2022';
 
 const mockList = [
@@ -47,6 +49,11 @@ describe('QASetListComponent', () => {
       imports: [ngxMarkdownModuleFactory()],
       providers: [
         provideRouter([]),
+        // Midnight UTC is still the previous day west of Greenwich.
+        {
+          provide: DATE_PIPE_DEFAULT_OPTIONS,
+          useValue: { timezone: '-0500' },
+        },
         {
           provide: RegionDataService,
           useValue: {
@@ -129,6 +136,7 @@ describe('QASetListComponent', () => {
 
     expect(timeElementsInside.length).toBe(1);
     expect(timeElementsOutside.length).toBe(0);
+    expect(timeElementsInside[0].getAttribute('datetime')).toBe(testDateISO);
     expect(timeElementsInside[0].textContent).toContain(testDateFormatted);
   });
 
@@ -151,6 +159,7 @@ describe('QASetListComponent', () => {
 
     expect(timeElementsInside.length).toBe(0);
     expect(timeElementsOutside.length).toBe(1);
+    expect(timeElementsOutside[0].getAttribute('datetime')).toBe(testDateISO);
     expect(timeElementsOutside[0].textContent).toContain(testDateFormatted);
   });
 });
