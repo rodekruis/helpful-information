@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 import { RegionPage } from '../pages/RegionPage.mjs';
 import { SearchPage } from '../pages/SearchPage.mjs';
@@ -31,6 +31,22 @@ test.describe('Search-page', () => {
       itemIndex: 0,
       expectedText: expectedFirstResultText,
     });
+  });
+
+  test('find a question by the answer to a sub-question', async ({ page }) => {
+    const searchPage = new SearchPage(page);
+    await searchPage.performSearch({ query: '"Sub-Answer B"' });
+
+    await searchPage.assertSearchResultCount({ expectedCount: 1 });
+    const result = searchPage.searchResultsItems.first();
+    await result.getByTestId('qa-parent-question').click();
+    const child = result.getByTestId('qa-child').filter({
+      hasText: 'Sub-Quèstion B',
+    });
+    await child.getByTestId('qa-child-question').click();
+    await expect(child.getByTestId('qa-child-answer')).toHaveText(
+      'Sûb-Answer B',
+    );
   });
 
   test('perform an unsuccessful search', async ({ page }) => {

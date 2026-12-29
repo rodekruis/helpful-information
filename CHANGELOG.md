@@ -37,6 +37,10 @@ This project uses the [`CalVer`](https://calver.org/#scheme)-format: `YY.0M.MICR
 - Minimal supported Node.js-version is now v22.
 - Updated visibility-logic for Offers/Q&As to handle draft questions explicitly. See: [README](./README.md#sheet-level-configuration)
 
+### Fixed
+
+- Local search now finds a parent question when a visible sub-question or its answer matches.
+
 ### Removed
 
 - Support for Node.js-versions below v22. (These are "end-of-life". And no longer supported by GitHub Action-workflows soon.)

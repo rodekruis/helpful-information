@@ -316,7 +316,7 @@ Each Q&A-set
 
 #### Search
 
-Using the search-input Q&A-sets can be filtered to match 1 or more keywords to the `Question` OR the `Answer` values of a Q&A-set.
+Local search matches keywords in questions and answers, including visible sub-questions. If a sub-question matches, its parent appears once in the results. Expand the parent to read the matching sub-question.
 
 - Keywords are case-insensitive, so `Help` will match `help`, `HELP` or `HeLp`
 - Some special characters will be ignored, like `+`, `*`, `[`, `]`, `(`, `)`, etc. Periods (`.`) can be included in keywords to match URLs

@@ -45,23 +45,20 @@ export class SearchService {
   }: {
     queryParts: string[];
   }): QASet[] {
-    const deburredQAs: QASet[] = this.source.map((item) => ({
-      question: deburr(item.question),
-      answer: deburr(item.answer),
-      ...item,
-    }));
+    const patterns = queryParts.map((keyword) => new RegExp(keyword, 'i'));
+    const matches = (item: QASet): boolean => {
+      const question = deburr(item.question);
+      const answer = deburr(item.answer);
+      return patterns.some(
+        (pattern) => pattern.test(question) || pattern.test(answer),
+      );
+    };
 
-    const matchingQAIds = deburredQAs
-      .filter((item) => {
-        const isMatch = queryParts.some((keyWord) => {
-          const regEx = new RegExp(keyWord, 'i');
-          return regEx.test(item.question) || regEx.test(item.answer);
-        });
-        return isMatch ? item : false;
-      })
-      .map((qa) => qa.id);
-
-    return this.source.filter((item) => matchingQAIds.includes(item.id));
+    return this.source.filter(
+      (item) =>
+        matches(item) ||
+        item.children.some((child) => child.isVisible && matches(child)),
+    );
   }
 
   private removeHiddenQAsFromSearchResults({

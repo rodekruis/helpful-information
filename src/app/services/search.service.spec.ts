@@ -128,6 +128,41 @@ describe('SearchService', () => {
     expect(result.length).toBe(1);
   });
 
+  it.each(['"SubQuestion B-1"', '"Answer B-1"'])(
+    'should return the parent when only a sub-question matches %s',
+    (query) => {
+      service.setSource([mockQASet1, mockQASet2with1SubQuestion]);
+
+      expect(service.query(query)).toEqual([mockQASet2with1SubQuestion]);
+    },
+  );
+
+  it('should return the parent only once when both it and a child match', () => {
+    service.setSource([mockQASet2with1SubQuestion]);
+
+    expect(service.query('Question')).toEqual([mockQASet2with1SubQuestion]);
+  });
+
+  it('should match accented text and keep the original spelling', () => {
+    const parent = { ...mockQASet2with1SubQuestion, question: 'Café' };
+    service.setSource([parent]);
+
+    expect(service.query('cafe')).toEqual([parent]);
+  });
+
+  it('should ignore matches in hidden sub-questions or under hidden parents', () => {
+    const parent = mockQASet2with1SubQuestion;
+    service.setSource([
+      {
+        ...parent,
+        children: [{ ...parent.children[0], isVisible: false }],
+      },
+      { ...parent, id: 4, isVisible: false },
+    ]);
+
+    expect(service.query('SubQuestion')).toEqual([]);
+  });
+
   it('should return results, when query matches text of answer regardless of upper/lowercase', () => {
     // Arrange
     const testQuery = 'Test-ANSWER';
