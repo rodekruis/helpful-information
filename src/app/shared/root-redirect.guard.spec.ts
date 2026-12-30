@@ -1,7 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import type { ActivatedRouteSnapshot, UrlTree } from '@angular/router';
+import type {
+  ActivatedRouteSnapshot,
+  RouterStateSnapshot,
+  UrlTree,
+} from '@angular/router';
 import { provideRouter, Router } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ConfigService } from 'src/app/services/config.service';
 import { environment } from 'src/environments/environment';
 
 import { getRootRedirectPath, rootRedirectGuard } from './root-redirect.guard';
@@ -36,13 +41,19 @@ describe('Root Redirect Guard', () => {
 
     const runGuard = (queryParams = {}, fragment: string | null = null) =>
       TestBed.runInInjectionContext(() =>
-        rootRedirectGuard({ queryParams, fragment } as ActivatedRouteSnapshot),
+        rootRedirectGuard(
+          { queryParams, fragment } as ActivatedRouteSnapshot,
+          {} as RouterStateSnapshot,
+        ),
       );
 
     beforeEach(() => {
       TestBed.configureTestingModule({
         providers: [provideRouter([])],
       });
+      TestBed.inject(ConfigService).config.regions = [
+        { regions: [{ slug: 'test', label: 'Test', sheetId: 'test' }] },
+      ];
     });
 
     afterEach(() => {
