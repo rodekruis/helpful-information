@@ -1,5 +1,6 @@
 import type { Routes } from '@angular/router';
 import { ReferralPageComponent } from 'src/app/referral/referral.page';
+import { rootRedirectGuard } from 'src/app/shared/root-redirect.guard';
 import { environment } from 'src/environments/environment';
 
 export enum AppPath {
@@ -10,6 +11,12 @@ export enum AppPath {
 }
 
 export const routes: Routes = [
+  {
+    path: '',
+    pathMatch: 'full',
+    canActivate: [rootRedirectGuard],
+    component: ReferralPageComponent,
+  },
   {
     path: AppPath.about,
     pathMatch: 'full',

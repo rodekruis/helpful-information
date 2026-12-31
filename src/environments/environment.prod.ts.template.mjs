@@ -14,6 +14,7 @@ export const environment = {
   useQandASearch: ${isEnabled(process.env.NG_USE_Q_AND_A_SEARCH) || false},
   useRegionPerLocale: ${isEnabled(process.env.NG_USE_REGION_PER_LOCALE) || false},
   useFeedbackPrompt: ${isEnabled(process.env.NG_USE_FEEDBACK_PROMPT) || false},
+  redirectRootToPath: '${process.env.NG_REDIRECT_ROOT_TO_PATH || ''}',
 
   useSearchApi: ${isEnabled(process.env.NG_USE_SEARCH_VIA_API) || false},
   searchApi: '${process.env.SEARCH_API || ''}',

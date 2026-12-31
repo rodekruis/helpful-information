@@ -11,6 +11,7 @@ export const environment = {
   useQandASearch: true,
   useRegionPerLocale: false,
   useFeedbackPrompt: true,
+  redirectRootToPath: '',
 
   useSearchApi: false,
   searchApi: '',

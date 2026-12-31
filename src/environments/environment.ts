@@ -13,6 +13,7 @@ export const environment = {
   useQandASearch: true, // Enable Search-feature for Q&As
   useRegionPerLocale: true, // Enable language-switcher to switch between Regions
   useFeedbackPrompt: true, // Enable Feedback-prompt on Sub-Category and Offer pages
+  redirectRootToPath: '', // (Optional) Redirect the main-page to this path, i.e. '/en'
 
   useSearchApi: false, // Enable Server-side Search-feature via API
   searchApi: '', // Server-side Search-feature via API URL
