@@ -5,8 +5,8 @@
   @if (date) {
     <small>
       {{ labelLastUpdated }}
-      <time [attr.datetime]="date | date: 'yyyy-MM-dd'">
-        {{ date | date: 'dd-MM-yyyy' }}
+      <time [attr.datetime]="date | date: 'yyyy-MM-dd' : 'UTC'">
+        {{ date | date: 'dd-MM-yyyy' : 'UTC' }}
       </time>
     </small>
   }
