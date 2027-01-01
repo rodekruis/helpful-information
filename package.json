@@ -46,14 +46,14 @@
     "@angular/router": "^22.3.2",
     "@angular/service-worker": "^22.3.2",
     "@ionic/angular": "^9.0.0",
-    "@microsoft/applicationinsights-web": "^3.4.6",
-    "es-toolkit": "^1.53.2",
-    "marked": "^18.4.1",
+    "@microsoft/applicationinsights-web": "^3.4.8",
+    "es-toolkit": "^1.54.0",
+    "marked": "^18.4.4",
     "ngx-markdown": "^22.1.1",
     "rxjs": "^7.8.2",
     "tslib": "^2.9.1",
     "ufo": "^1.6.4",
-    "zone.js": "^0.16.3"
+    "zone.js": "^0.16.4"
   },
   "devDependencies": {
     "@angular-eslint/builder": "^22.8.0",
